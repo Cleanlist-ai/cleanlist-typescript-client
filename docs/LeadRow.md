@@ -12,6 +12,7 @@ Name | Type
 `full_name` | string
 `email` | string
 `phone` | string
+`phone_type` | string
 `title` | string
 `company` | string
 `company_id` | string
@@ -33,6 +34,7 @@ const example = {
   "full_name": null,
   "email": null,
   "phone": null,
+  "phone_type": null,
   "title": null,
   "company": null,
   "company_id": null,

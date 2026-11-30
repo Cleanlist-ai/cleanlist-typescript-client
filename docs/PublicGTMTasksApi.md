@@ -14,11 +14,11 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 ## createGtmTask
 
-> any createGtmTask(createTaskBody)
+> ChangePreview createGtmTask(createTaskBody)
 
 Create Gtm Task
 
-A task for the caller on a lead in one of the organization\&#39;s sequences.
+A task for the caller on a lead in one of the organization\&#39;s sequences.  **Required scope:** &#x60;tasks:write&#x60;
 
 ### Example
 
@@ -63,7 +63,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**ChangePreview**](ChangePreview.md)
 
 ### Authorization
 
@@ -78,14 +78,15 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Successful Response |  -  |
+| **201** | The task created. |  -  |
+| **200** | Without commit, when the task would also be created in the CRM: nothing was created. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -97,6 +98,8 @@ example().catch(console.error);
 > object getGtmTask(taskId)
 
 Get Gtm Task
+
+One of the caller\&#39;s tasks, as the Tasks page reads it.  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 
@@ -116,7 +119,7 @@ async function example() {
   const api = new PublicGTMTasksApi(config);
 
   const body = {
-    // string
+    // string | The task\'s id, from GET /gtm-tasks.
     taskId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
   } satisfies GetGtmTaskRequest;
 
@@ -137,7 +140,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taskId** | `string` |  | [Defaults to `undefined`] |
+| **taskId** | `string` | The task\&#39;s id, from GET /gtm-tasks. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -163,7 +166,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -176,7 +179,7 @@ example().catch(console.error);
 
 List Gtm Tasks
 
-The caller\&#39;s tasks, as the Tasks page lists them.
+The caller\&#39;s tasks, as the Tasks page lists them.  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 
@@ -196,11 +199,11 @@ async function example() {
   const api = new PublicGTMTasksApi(config);
 
   const body = {
-    // 'open' | 'due' | 'overdue' | 'done' | 'all' (optional)
+    // 'open' | 'due' | 'overdue' | 'done' | 'all' | Which tasks: open, due today, overdue, done, or all. (optional)
     status: status_example,
-    // '' | 'Call' | 'Manual' | 'Reply' (optional)
+    // '' | 'Call' | 'Manual' | 'Reply' | Only tasks of this type; empty for every type. (optional)
     taskType: taskType_example,
-    // number (optional)
+    // number | The most tasks to return. (optional)
     limit: 56,
   } satisfies ListGtmTasksRequest;
 
@@ -221,9 +224,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **status** | `open`, `due`, `overdue`, `done`, `all` |  | [Optional] [Defaults to `&#39;open&#39;`] [Enum: open, due, overdue, done, all] |
-| **taskType** | ``, `Call`, `Manual`, `Reply` |  | [Optional] [Defaults to `&#39;&#39;`] [Enum: , Call, Manual, Reply] |
-| **limit** | `number` |  | [Optional] [Defaults to `50`] |
+| **status** | `open`, `due`, `overdue`, `done`, `all` | Which tasks: open, due today, overdue, done, or all. | [Optional] [Defaults to `&#39;open&#39;`] [Enum: open, due, overdue, done, all] |
+| **taskType** | ``, `Call`, `Manual`, `Reply` | Only tasks of this type; empty for every type. | [Optional] [Defaults to `&#39;&#39;`] [Enum: , Call, Manual, Reply] |
+| **limit** | `number` | The most tasks to return. | [Optional] [Defaults to `50`] |
 
 ### Return type
 
@@ -249,7 +252,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -262,7 +265,7 @@ example().catch(console.error);
 
 List Updates
 
-Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).
+Everything new since &#x60;&#x60;since&#x60;&#x60; (up to 30 days back).  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 
@@ -284,7 +287,7 @@ async function example() {
   const body = {
     // string | An ISO time or a day; default 24 hours ago. (optional)
     since: since_example,
-    // number (optional)
+    // number | Most items to return. (optional)
     limit: 56,
   } satisfies ListUpdatesRequest;
 
@@ -306,7 +309,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **since** | `string` | An ISO time or a day; default 24 hours ago. | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `10`] |
+| **limit** | `number` | Most items to return. | [Optional] [Defaults to `10`] |
 
 ### Return type
 
@@ -332,7 +335,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -341,11 +344,11 @@ example().catch(console.error);
 
 ## updateGtmTask
 
-> any updateGtmTask(taskId, updateTaskBody)
+> Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch updateGtmTask(taskId, updateTaskBody)
 
 Update Gtm Task
 
-&#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence\&#39;s next sending day.
+&#x60;&#x60;done&#x60;&#x60; completes the task as the Tasks page does (a call task needs &#x60;&#x60;outcome&#x60;&#x60;); &#x60;&#x60;skipped&#x60;&#x60; brings it back on its sequence\&#39;s next sending day.  **Required scope:** &#x60;tasks:write&#x60;
 
 ### Example
 
@@ -365,7 +368,7 @@ async function example() {
   const api = new PublicGTMTasksApi(config);
 
   const body = {
-    // string
+    // string | The task\'s id, from GET /gtm-tasks.
     taskId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // UpdateTaskBody
     updateTaskBody: ...,
@@ -388,12 +391,12 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **taskId** | `string` |  | [Defaults to `undefined`] |
+| **taskId** | `string` | The task\&#39;s id, from GET /gtm-tasks. | [Defaults to `undefined`] |
 | **updateTaskBody** | [UpdateTaskBody](UpdateTaskBody.md) |  | |
 
 ### Return type
 
-**any**
+[**Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch**](Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch.md)
 
 ### Authorization
 
@@ -408,14 +411,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

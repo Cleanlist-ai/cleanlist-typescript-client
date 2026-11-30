@@ -97,7 +97,7 @@ export interface SetGtmAgentStatusRequest {
 export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
     /**
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** `smart_agents:write`
      * Create Gtm Agent
      */
     async createGtmAgentRaw(requestParameters: CreateGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDto>> {
@@ -116,7 +116,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -137,7 +137,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * A draft agent, off, with no play, owned by the caller, with any settings.
+     * A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** `smart_agents:write`
      * Create Gtm Agent
      */
     async createGtmAgent(requestParameters: CreateGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDto> {
@@ -146,7 +146,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * One agent, with its plays and status.
+     * One agent, with its plays and status.  **Required scope:** `smart_agents:read`
      * Get Gtm Agent
      */
     async getGtmAgentRaw(requestParameters: GetGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDto>> {
@@ -163,7 +163,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -184,7 +184,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * One agent, with its plays and status.
+     * One agent, with its plays and status.  **Required scope:** `smart_agents:read`
      * Get Gtm Agent
      */
     async getGtmAgent(requestParameters: GetGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDto> {
@@ -193,7 +193,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * One run: its status, counts and per-step stats.
+     * One run: its status, counts and per-step stats.  **Required scope:** `smart_agents:read`
      * Get Gtm Run
      */
     async getGtmRunRaw(requestParameters: GetGtmRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RunDetailDto>> {
@@ -210,7 +210,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -231,7 +231,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * One run: its status, counts and per-step stats.
+     * One run: its status, counts and per-step stats.  **Required scope:** `smart_agents:read`
      * Get Gtm Run
      */
     async getGtmRun(requestParameters: GetGtmRunRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RunDetailDto> {
@@ -240,7 +240,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * The agent\'s runs, newest first.
+     * The agent\'s runs, newest first.  **Required scope:** `smart_agents:read`
      * List Gtm Agent Runs
      */
     async listGtmAgentRunsRaw(requestParameters: ListGtmAgentRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<RunSummaryDto>>> {
@@ -257,7 +257,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -278,7 +278,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * The agent\'s runs, newest first.
+     * The agent\'s runs, newest first.  **Required scope:** `smart_agents:read`
      * List Gtm Agent Runs
      */
     async listGtmAgentRuns(requestParameters: ListGtmAgentRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<RunSummaryDto>> {
@@ -287,7 +287,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * This organization\'s agents, newest first.
+     * This organization\'s agents, newest first.  **Required scope:** `smart_agents:read`
      * List Gtm Agents
      */
     async listGtmAgentsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentDto>>> {
@@ -297,7 +297,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -317,7 +317,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * This organization\'s agents, newest first.
+     * This organization\'s agents, newest first.  **Required scope:** `smart_agents:read`
      * List Gtm Agents
      */
     async listGtmAgents(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentDto>> {
@@ -326,7 +326,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * A page of the run\'s records, and with ``include=outputs`` what each step wrote for them.
+     * A page of the run\'s records, and with ``include=outputs`` what each step wrote for them.  **Required scope:** `smart_agents:read`
      * List Gtm Run Records
      */
     async listGtmRunRecordsRaw(requestParameters: ListGtmRunRecordsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RecordsPageDto>> {
@@ -363,7 +363,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -384,7 +384,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * A page of the run\'s records, and with ``include=outputs`` what each step wrote for them.
+     * A page of the run\'s records, and with ``include=outputs`` what each step wrote for them.  **Required scope:** `smart_agents:read`
      * List Gtm Run Records
      */
     async listGtmRunRecords(requestParameters: ListGtmRunRecordsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RecordsPageDto> {
@@ -393,7 +393,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change the name, settings or schedule, by the portal\'s PATCH rules. An agent that is on changes only its name, description and favorite.
+     * Change the name, settings or schedule, by the portal\'s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** `smart_agents:write`
      * Patch Gtm Agent
      */
     async patchGtmAgentRaw(requestParameters: PatchGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDto>> {
@@ -419,7 +419,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -441,7 +441,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Change the name, settings or schedule, by the portal\'s PATCH rules. An agent that is on changes only its name, description and favorite.
+     * Change the name, settings or schedule, by the portal\'s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** `smart_agents:write`
      * Patch Gtm Agent
      */
     async patchGtmAgent(requestParameters: PatchGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDto> {
@@ -450,7 +450,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start one live run of the agent\'s play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.
+     * Start one live run of the agent\'s play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** `smart_agents:write`
      * Run Gtm Agent
      */
     async runGtmAgentRaw(requestParameters: RunGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -480,7 +480,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -502,7 +502,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start one live run of the agent\'s play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.
+     * Start one live run of the agent\'s play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** `smart_agents:write`
      * Run Gtm Agent
      */
     async runGtmAgent(requestParameters: RunGtmAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -511,7 +511,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Turn an agent off, or on with the On toggle\'s checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).
+     * Turn an agent off, or on with the On toggle\'s checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).  **Required scope:** `smart_agents:write`
      * Set Gtm Agent Status
      */
     async setGtmAgentStatusRaw(requestParameters: SetGtmAgentStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost>> {
@@ -541,7 +541,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -563,7 +563,7 @@ export class PublicGTMAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Turn an agent off, or on with the On toggle\'s checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).
+     * Turn an agent off, or on with the On toggle\'s checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).  **Required scope:** `smart_agents:write`
      * Set Gtm Agent Status
      */
     async setGtmAgentStatus(requestParameters: SetGtmAgentStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost> {

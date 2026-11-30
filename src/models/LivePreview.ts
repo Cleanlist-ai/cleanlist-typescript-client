@@ -51,7 +51,7 @@ export interface LivePreview {
      */
     records_max?: number | null;
     /**
-     * What its plays can do outside Cleanlist: sends, crm_writes.
+     * What its plays can do outside CluGTM: sends, crm_writes.
      * @type {Array<string>}
      * @memberof LivePreview
      */

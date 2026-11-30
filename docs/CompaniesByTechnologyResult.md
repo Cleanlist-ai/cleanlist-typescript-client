@@ -1,20 +1,31 @@
 
-# ValidationErrorLocInner
+# CompaniesByTechnologyResult
 
+Companies using the named technologies, and what they cost.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`companies` | Array&lt;object&gt;
+`count` | number
+`more` | boolean
+`credits_charged` | number
+`note` | string
 
 ## Example
 
 ```typescript
-import type { ValidationErrorLocInner } from '@cleanlist-ai/sdk'
+import type { CompaniesByTechnologyResult } from '@cleanlist-ai/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies ValidationErrorLocInner
+  "companies": null,
+  "count": null,
+  "more": null,
+  "credits_charged": null,
+  "note": null,
+} satisfies CompaniesByTechnologyResult
 
 console.log(example)
 
@@ -23,7 +34,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as ValidationErrorLocInner
+const exampleParsed = JSON.parse(exampleJSON) as CompaniesByTechnologyResult
 console.log(exampleParsed)
 ```
 

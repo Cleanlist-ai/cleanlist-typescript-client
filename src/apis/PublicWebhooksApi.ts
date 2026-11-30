@@ -19,6 +19,7 @@ import type {
   CreatedWebhook,
   DeletedWebhook,
   PublicApiError,
+  WebhookDelivery,
   WebhooksResponse,
 } from '../models/index';
 import {
@@ -30,6 +31,8 @@ import {
     DeletedWebhookToJSON,
     PublicApiErrorFromJSON,
     PublicApiErrorToJSON,
+    WebhookDeliveryFromJSON,
+    WebhookDeliveryToJSON,
     WebhooksResponseFromJSON,
     WebhooksResponseToJSON,
 } from '../models/index';
@@ -53,7 +56,7 @@ export interface ListWebhookDeliveriesRequest {
 export class PublicWebhooksApi extends runtime.BaseAPI {
 
     /**
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery\'s `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery\'s `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.  **Required scope:** `admin:api_keys`
      * Subscribe a URL to events
      */
     async createWebhookRaw(requestParameters: CreateWebhookOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreatedWebhook>> {
@@ -72,7 +75,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -93,7 +96,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery\'s `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.
+     * Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery\'s `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.  **Required scope:** `admin:api_keys`
      * Subscribe a URL to events
      */
     async createWebhook(requestParameters: CreateWebhookOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreatedWebhook> {
@@ -102,7 +105,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Stop sending events to a subscription. Its delivery log stays.
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** `admin:api_keys`
      * Remove a webhook
      */
     async deleteWebhookRaw(requestParameters: DeleteWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeletedWebhook>> {
@@ -119,7 +122,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -140,7 +143,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Stop sending events to a subscription. Its delivery log stays.
+     * Stop sending events to a subscription. Its delivery log stays.  **Required scope:** `admin:api_keys`
      * Remove a webhook
      */
     async deleteWebhook(requestParameters: DeleteWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeletedWebhook> {
@@ -149,10 +152,10 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription\'s event, pass the event id (`evt_...`); the log\'s `webhook_id` is the subscription\'s id.
+     * Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription\'s event, pass the event id (`evt_...`); the log\'s `webhook_id` is the subscription\'s id.  **Required scope:** `admin:api_keys`
      * List webhook deliveries
      */
-    async listWebhookDeliveriesRaw(requestParameters: ListWebhookDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async listWebhookDeliveriesRaw(requestParameters: ListWebhookDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<WebhookDelivery>>> {
         if (requestParameters['workflowId'] == null) {
             throw new runtime.RequiredError(
                 'workflowId',
@@ -174,7 +177,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -190,24 +193,20 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(WebhookDeliveryFromJSON));
     }
 
     /**
-     * Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription\'s event, pass the event id (`evt_...`); the log\'s `webhook_id` is the subscription\'s id.
+     * Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription\'s event, pass the event id (`evt_...`); the log\'s `webhook_id` is the subscription\'s id.  **Required scope:** `admin:api_keys`
      * List webhook deliveries
      */
-    async listWebhookDeliveries(requestParameters: ListWebhookDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+    async listWebhookDeliveries(requestParameters: ListWebhookDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<WebhookDelivery>> {
         const response = await this.listWebhookDeliveriesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * List this organization\'s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization\'s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** `admin:api_keys`
      * List webhooks
      */
     async listWebhooksRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhooksResponse>> {
@@ -217,7 +216,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -237,7 +236,7 @@ export class PublicWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * List this organization\'s active webhook subscriptions. Secrets are never returned after creation.
+     * List this organization\'s active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** `admin:api_keys`
      * List webhooks
      */
     async listWebhooks(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhooksResponse> {

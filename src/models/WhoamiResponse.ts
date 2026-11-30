@@ -68,7 +68,7 @@ export interface WhoamiResponse {
      */
     user_name?: string | null;
     /**
-     * Cleanlist organization id that owns this session's credits and lists.
+     * CluGTM organization id that owns this session's credits and lists.
      * @type {string}
      * @memberof WhoamiResponse
      */

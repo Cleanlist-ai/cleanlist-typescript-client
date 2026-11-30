@@ -60,6 +60,12 @@ export interface LeadRow {
      * @type {string}
      * @memberof LeadRow
      */
+    phone_type?: LeadRowPhoneTypeEnum | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof LeadRow
+     */
     title?: string | null;
     /**
      * 
@@ -99,6 +105,18 @@ export interface LeadRow {
     provider?: string | null;
 }
 
+
+/**
+ * @export
+ */
+export const LeadRowPhoneTypeEnum = {
+    mobile: 'mobile',
+    direct: 'direct',
+    unknown: 'unknown'
+} as const;
+export type LeadRowPhoneTypeEnum = typeof LeadRowPhoneTypeEnum[keyof typeof LeadRowPhoneTypeEnum];
+
+
 /**
  * Check if a given object implements the LeadRow interface.
  */
@@ -123,6 +141,7 @@ export function LeadRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): L
         'full_name': json['full_name'] == null ? undefined : json['full_name'],
         'email': json['email'] == null ? undefined : json['email'],
         'phone': json['phone'] == null ? undefined : json['phone'],
+        'phone_type': json['phone_type'] == null ? undefined : json['phone_type'],
         'title': json['title'] == null ? undefined : json['title'],
         'company': json['company'] == null ? undefined : json['company'],
         'company_id': json['company_id'] == null ? undefined : json['company_id'],
@@ -150,6 +169,7 @@ export function LeadRowToJSONTyped(value?: LeadRow | null, ignoreDiscriminator: 
         'full_name': value['full_name'],
         'email': value['email'],
         'phone': value['phone'],
+        'phone_type': value['phone_type'],
         'title': value['title'],
         'company': value['company'],
         'company_id': value['company_id'],

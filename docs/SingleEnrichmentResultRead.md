@@ -15,6 +15,7 @@ Name | Type
 `email` | string
 `email_status` | string
 `phone` | string
+`phone_type` | string
 `linkedin_url` | string
 `title` | string
 `company` | string
@@ -38,6 +39,7 @@ const example = {
   "email": null,
   "email_status": null,
   "phone": null,
+  "phone_type": null,
   "linkedin_url": null,
   "title": null,
   "company": null,

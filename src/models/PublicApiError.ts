@@ -22,7 +22,7 @@ import {
 } from './PublicApiErrorPayload';
 
 /**
- * Canonical Cleanlist public API error envelope.
+ * Canonical CluGTM public API error envelope.
  * @export
  * @interface PublicApiError
  */

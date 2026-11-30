@@ -4,6 +4,7 @@ export * from './PublicAccountsDataApi';
 export * from './PublicActionsApi';
 export * from './PublicEnrichmentApi';
 export * from './PublicExportApi';
+export * from './PublicFoldersApi';
 export * from './PublicGTMAgentsApi';
 export * from './PublicGTMTasksApi';
 export * from './PublicInboxApi';

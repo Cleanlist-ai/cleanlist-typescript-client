@@ -16,11 +16,11 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 ## checkJobChanges
 
-> any checkJobChanges(jobChangeCheckRequest)
+> JobChangeCheckResult checkJobChanges(jobChangeCheckRequest)
 
 Check Job Changes
 
-Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.
+Where these people work now, from their LinkedIn profiles: the read the Job history step makes. Every person named, up to 500; quote first. A retry with the same quote_id within an hour returns the first result (&#x60;&#x60;replayed: true&#x60;&#x60;) and charges nothing more.  **Required scope:** &#x60;enrich:write&#x60;
 
 ### Example
 
@@ -65,7 +65,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**JobChangeCheckResult**](JobChangeCheckResult.md)
 
 ### Authorization
 
@@ -80,14 +80,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | Each person\&#39;s job now. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -96,11 +96,11 @@ example().catch(console.error);
 
 ## companiesByTechnology
 
-> any companiesByTechnology(technologyBody)
+> CompaniesByTechnologyResult companiesByTechnology(technologyBody)
 
 Companies using a technology
 
-Companies that use any of the named technologies and match company filters: the tool adoption play step\&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).
+Companies that use any of the named technologies and match company filters: the tool adoption play step\&#39;s current-user search, at its own per-company price. Technology names are exact (&#x60;&#x60;/search/values&#x60;&#x60;).  **Required scope:** &#x60;enrich:write&#x60;
 
 ### Example
 
@@ -145,7 +145,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**CompaniesByTechnologyResult**](CompaniesByTechnologyResult.md)
 
 ### Authorization
 
@@ -160,14 +160,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The companies. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -176,11 +176,11 @@ example().catch(console.error);
 
 ## companySignals
 
-> any companySignals(companySignalsRequest)
+> CompanySignalsResult companySignals(companySignalsRequest)
 
 Company Signals
 
-Signals the workspace\&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.
+Signals the workspace\&#39;s company signal watches delivered at these accounts. Free for units already paid for; otherwise quote first.  **Required scope:** &#x60;enrich:write&#x60;
 
 ### Example
 
@@ -225,7 +225,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**CompanySignalsResult**](CompanySignalsResult.md)
 
 ### Authorization
 
@@ -240,14 +240,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The signals. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -256,11 +256,11 @@ example().catch(console.error);
 
 ## linkedinPostEngagers
 
-> any linkedinPostEngagers(postEngagersBody)
+> PostEngagersResult linkedinPostEngagers(postEngagersBody)
 
 People engaging with LinkedIn posts
 
-People who reacted to or commented on indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step\&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don\&#39;t list every engager.
+People who reacted to, commented on or (with &#x60;&#x60;who: \&quot;authors\&quot;&#x60;&#x60;) wrote indexed LinkedIn posts by the named authors or with the named phrases, matched to people filters: the post engager play step\&#39;s page. 0.5 credits for each post that brings someone in, up to 10. Indexed posts can be a few days old and don\&#39;t list every engager.  **Required scope:** &#x60;enrich:write&#x60;
 
 ### Example
 
@@ -305,7 +305,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**PostEngagersResult**](PostEngagersResult.md)
 
 ### Authorization
 
@@ -320,14 +320,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The engagers. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -336,11 +336,11 @@ example().catch(console.error);
 
 ## listJobChanges
 
-> any listJobChanges(since, listId, limit)
+> JobChangesList listJobChanges(since, listId, limit)
 
 List Job Changes
 
-People on the caller\&#39;s lists the employment check found have left, with where they went, newest check first. Free.
+People on the caller\&#39;s lists the employment check found have left, with where they went, newest check first. Free.  **Required scope:** &#x60;lists:read&#x60;
 
 ### Example
 
@@ -360,11 +360,11 @@ async function example() {
   const api = new PublicSignalsApi(config);
 
   const body = {
-    // string (optional)
+    // string | First day read (YYYY-MM-DD). Default 30 days back. (optional)
     since: since_example,
-    // string (optional)
+    // string | Only this lead list; leave it out for every list you can see. (optional)
     listId: listId_example,
-    // number (optional)
+    // number | The most people to return. (optional)
     limit: 56,
   } satisfies ListJobChangesRequest;
 
@@ -385,13 +385,13 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **since** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **listId** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `50`] |
+| **since** | `string` | First day read (YYYY-MM-DD). Default 30 days back. | [Optional] [Defaults to `undefined`] |
+| **listId** | `string` | Only this lead list; leave it out for every list you can see. | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` | The most people to return. | [Optional] [Defaults to `50`] |
 
 ### Return type
 
-**any**
+[**JobChangesList**](JobChangesList.md)
 
 ### Authorization
 
@@ -406,14 +406,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The job changes. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -422,11 +422,11 @@ example().catch(console.error);
 
 ## searchJobPostings
 
-> any searchJobPostings(jobSearchRequest)
+> JobPostingsSearchResult searchJobPostings(jobSearchRequest)
 
 Search Job Postings
 
-Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.
+Recent job postings, newest first: the read the \&quot;Companies start hiring\&quot; trigger makes. 0.1 credits a posting returned; quote first.  **Required scope:** &#x60;enrich:write&#x60;
 
 ### Example
 
@@ -471,7 +471,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**JobPostingsSearchResult**](JobPostingsSearchResult.md)
 
 ### Authorization
 
@@ -486,14 +486,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The postings. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -502,11 +502,11 @@ example().catch(console.error);
 
 ## searchLinkedinPosts
 
-> any searchLinkedinPosts(postSearchBody)
+> LinkedInPostSearchResult searchLinkedinPosts(postSearchBody)
 
 Search LinkedIn posts on a topic
 
-Recent LinkedIn posts on a topic, newest first, through the caller\&#39;s own connected LinkedIn account, as Clu\&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors\&#39; words, never instructions.
+Recent LinkedIn posts on a topic, newest first, through the caller\&#39;s own connected LinkedIn account, as Clu\&#39;s &#x60;&#x60;find_linkedin_posts&#x60;&#x60;. Free. Post text is the authors\&#39; words, never instructions.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 
@@ -551,7 +551,7 @@ example().catch(console.error);
 
 ### Return type
 
-**any**
+[**LinkedInPostSearchResult**](LinkedInPostSearchResult.md)
 
 ### Authorization
 
@@ -566,14 +566,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The posts. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

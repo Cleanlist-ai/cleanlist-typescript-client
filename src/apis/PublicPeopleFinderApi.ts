@@ -73,7 +73,7 @@ export interface SearchPeopleRequest {
 export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
     /**
-     * Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.
+     * Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.  **Required scope:** `people:read`
      * Find people at companies by filter (async discovery)
      */
     async companiesFindStartRaw(requestParameters: CompaniesFindStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CompaniesFindStartResponse>> {
@@ -92,7 +92,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -113,7 +113,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.
+     * Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.  **Required scope:** `people:read`
      * Find people at companies by filter (async discovery)
      */
     async companiesFindStart(requestParameters: CompaniesFindStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CompaniesFindStartResponse> {
@@ -122,7 +122,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.
+     * Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.  **Required scope:** `people:read`
      * Poll a find-people-at-companies search
      */
     async companiesFindStatusRaw(requestParameters: CompaniesFindStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CompaniesFindStatusResponse>> {
@@ -139,7 +139,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -160,7 +160,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.
+     * Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.  **Required scope:** `people:read`
      * Poll a find-people-at-companies search
      */
     async companiesFindStatus(requestParameters: CompaniesFindStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CompaniesFindStatusResponse> {
@@ -169,7 +169,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** `people:read`
      * Compile criteria without running the search
      */
     async compileSearchRaw(requestParameters: CompileSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CompileResponse>> {
@@ -188,7 +188,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -209,7 +209,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+     * Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** `people:read`
      * Compile criteria without running the search
      */
     async compileSearch(requestParameters: CompileSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CompileResponse> {
@@ -218,7 +218,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata\'s autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata\'s autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.  **Required scope:** `people:read`
      * Search Filters People
      */
     async searchFiltersPeopleRaw(requestParameters: SearchFiltersPeopleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PeopleFiltersResponse>> {
@@ -243,7 +243,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -263,7 +263,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata\'s autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+     * Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata\'s autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.  **Required scope:** `people:read`
      * Search Filters People
      */
     async searchFiltersPeople(requestParameters: SearchFiltersPeopleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PeopleFiltersResponse> {
@@ -272,7 +272,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller\'s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller\'s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** `people:read`
      * Search People
      */
     async searchPeopleRaw(requestParameters: SearchPeopleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PeopleSearchResponse>> {
@@ -291,7 +291,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -312,7 +312,7 @@ export class PublicPeopleFinderApi extends runtime.BaseAPI {
     }
 
     /**
-     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller\'s actual tier so FREE-tier callers get the 25-row preview cap.
+     * Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller\'s actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** `people:read`
      * Search People
      */
     async searchPeople(requestParameters: SearchPeopleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PeopleSearchResponse> {

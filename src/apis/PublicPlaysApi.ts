@@ -51,7 +51,7 @@ export interface RunPlayRequest {
 export class PublicPlaysApi extends runtime.BaseAPI {
 
     /**
-     * A record a play run admitted: whether a run took it yet, and which.
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** `smart_agents:read`
      * Get Play Event
      */
     async getPlayEventRaw(requestParameters: GetPlayEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlayEventDto>> {
@@ -75,7 +75,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -97,7 +97,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
     }
 
     /**
-     * A record a play run admitted: whether a run took it yet, and which.
+     * A record a play run admitted: whether a run took it yet, and which.  **Required scope:** `smart_agents:read`
      * Get Play Event
      */
     async getPlayEvent(requestParameters: GetPlayEventRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlayEventDto> {
@@ -106,7 +106,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
     }
 
     /**
-     * This organization\'s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization\'s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** `smart_agents:read`
      * List Plays
      */
     async listPlaysRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PlayDto>>> {
@@ -116,7 +116,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -136,7 +136,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
     }
 
     /**
-     * This organization\'s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+     * This organization\'s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** `smart_agents:read`
      * List Plays
      */
     async listPlays(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PlayDto>> {
@@ -145,7 +145,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.
+     * Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.  **Required scope:** `smart_agents:write`
      * Run Play
      */
     async runPlayRaw(requestParameters: RunPlayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResponseRunPlayApiV2PlaysPlaybookIdRunsPost>> {
@@ -175,7 +175,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -197,7 +197,7 @@ export class PublicPlaysApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.
+     * Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.  **Required scope:** `smart_agents:write`
      * Run Play
      */
     async runPlay(requestParameters: RunPlayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResponseRunPlayApiV2PlaysPlaybookIdRunsPost> {

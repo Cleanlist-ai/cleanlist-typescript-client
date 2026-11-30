@@ -51,7 +51,7 @@ export interface ReadMeetingRequest {
 export class PublicAccountsDataApi extends runtime.BaseAPI {
 
     /**
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** `people:read`
      * Buying Committee
      */
     async buyingCommitteeRaw(requestParameters: BuyingCommitteeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -70,7 +70,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -91,7 +91,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+     * The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** `people:read`
      * Buying Committee
      */
     async buyingCommittee(requestParameters: BuyingCommitteeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -100,7 +100,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * Synced calls newest first (default: the last 30 days).
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** `crm:read`
      * List Meetings
      */
     async listMeetingsRaw(requestParameters: ListMeetingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -126,7 +126,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["crm:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -146,7 +146,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * Synced calls newest first (default: the last 30 days).
+     * Synced calls newest first (default: the last 30 days).  **Required scope:** `crm:read`
      * List Meetings
      */
     async listMeetings(requestParameters: ListMeetingsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -155,7 +155,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * A company\'s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+     * A company\'s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** `people:read`
      * Org Structure
      */
     async orgStructureRaw(requestParameters: OrgStructureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -176,7 +176,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -196,7 +196,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * A company\'s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+     * A company\'s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** `people:read`
      * Org Structure
      */
     async orgStructure(requestParameters: OrgStructureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -205,7 +205,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * One call\'s summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).
+     * One call\'s summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).  **Required scope:** `crm:read`
      * Read Meeting
      */
     async readMeetingRaw(requestParameters: ReadMeetingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -226,7 +226,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["crm:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -247,7 +247,7 @@ export class PublicAccountsDataApi extends runtime.BaseAPI {
     }
 
     /**
-     * One call\'s summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).
+     * One call\'s summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).  **Required scope:** `crm:read`
      * Read Meeting
      */
     async readMeeting(requestParameters: ReadMeetingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {

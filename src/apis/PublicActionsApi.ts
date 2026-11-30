@@ -52,6 +52,7 @@ export interface ConfirmCardRequest {
 export class PublicActionsApi extends runtime.BaseAPI {
 
     /**
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send `commit: true` to confirm in the same call, under the same rules).
      * Call an action
      */
     async callActionRaw(requestParameters: CallActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActionResult>> {
@@ -99,6 +100,7 @@ export class PublicActionsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send `commit: true` to confirm in the same call, under the same rules).
      * Call an action
      */
     async callAction(requestParameters: CallActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActionResult> {
@@ -156,6 +158,7 @@ export class PublicActionsApi extends runtime.BaseAPI {
     }
 
     /**
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      * List actions
      */
     async listActionsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Manifest>> {
@@ -185,6 +188,7 @@ export class PublicActionsApi extends runtime.BaseAPI {
     }
 
     /**
+     * The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
      * List actions
      */
     async listActions(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Manifest> {

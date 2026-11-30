@@ -17,7 +17,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 List Inbox Threads
 
-Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).
+Inbox conversations newest first, as the Inbox lists them. &#x60;&#x60;done&#x60;&#x60; is the archived ones; &#x60;&#x60;since&#x60;&#x60; keeps those with a message on or after that day (UTC).  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 
@@ -37,15 +37,15 @@ async function example() {
   const api = new PublicInboxApi(config);
 
   const body = {
-    // 'open' | 'needs_reply' | 'snoozed' | 'done' (optional)
+    // 'open' | 'needs_reply' | 'snoozed' | 'done' | Which conversations: open, needs_reply, snoozed, or done (archived). (optional)
     status: status_example,
     // string | YYYY-MM-DD (optional)
     since: since_example,
-    // string (optional)
+    // string | Keeps those whose name, address, company, subject, sequence or any message holds this text. (optional)
     q: q_example,
-    // number (optional)
+    // number | The most conversations to return. (optional)
     limit: 56,
-    // number (optional)
+    // number | How many conversations to skip. (optional)
     offset: 56,
   } satisfies ListInboxThreadsRequest;
 
@@ -66,11 +66,11 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **status** | `open`, `needs_reply`, `snoozed`, `done` |  | [Optional] [Defaults to `&#39;open&#39;`] [Enum: open, needs_reply, snoozed, done] |
+| **status** | `open`, `needs_reply`, `snoozed`, `done` | Which conversations: open, needs_reply, snoozed, or done (archived). | [Optional] [Defaults to `&#39;open&#39;`] [Enum: open, needs_reply, snoozed, done] |
 | **since** | `string` | YYYY-MM-DD | [Optional] [Defaults to `undefined`] |
-| **q** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `50`] |
-| **offset** | `number` |  | [Optional] [Defaults to `0`] |
+| **q** | `string` | Keeps those whose name, address, company, subject, sequence or any message holds this text. | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` | The most conversations to return. | [Optional] [Defaults to `50`] |
+| **offset** | `number` | How many conversations to skip. | [Optional] [Defaults to `0`] |
 
 ### Return type
 
@@ -96,7 +96,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -108,6 +108,8 @@ example().catch(console.error);
 > object readInboxThread(threadId)
 
 Read Inbox Thread
+
+One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** &#x60;sequences:read&#x60;
 
 ### Example
 
@@ -127,7 +129,7 @@ async function example() {
   const api = new PublicInboxApi(config);
 
   const body = {
-    // string
+    // string | The conversation\'s id, from GET /inbox/threads.
     threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
   } satisfies ReadInboxThreadRequest;
 
@@ -148,7 +150,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **threadId** | `string` | The conversation\&#39;s id, from GET /inbox/threads. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -174,7 +176,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -183,11 +185,11 @@ example().catch(console.error);
 
 ## replyInInboxThread
 
-> any replyInInboxThread(threadId, replyBody)
+> Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost replyInInboxThread(threadId, replyBody)
 
 Reply In Inbox Thread
 
-Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.
+Reply to the lead from the address the Inbox replies from. Needs &#x60;&#x60;commit: true&#x60;&#x60;; without it the answer names who would get it.  **Required scope:** &#x60;sequences:write&#x60;
 
 ### Example
 
@@ -207,7 +209,7 @@ async function example() {
   const api = new PublicInboxApi(config);
 
   const body = {
-    // string
+    // string | The conversation\'s id, from GET /inbox/threads.
     threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // ReplyBody
     replyBody: ...,
@@ -230,12 +232,12 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **threadId** | `string` | The conversation\&#39;s id, from GET /inbox/threads. | [Defaults to `undefined`] |
 | **replyBody** | [ReplyBody](ReplyBody.md) |  | |
 
 ### Return type
 
-**any**
+[**Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost**](Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost.md)
 
 ### Authorization
 
@@ -250,14 +252,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | With commit, the conversation after the reply went out; without it, the preview naming who would get it. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -266,11 +268,11 @@ example().catch(console.error);
 
 ## updateInboxThread
 
-> any updateInboxThread(threadId, updateThreadBody)
+> Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch updateInboxThread(threadId, updateThreadBody)
 
 Update Inbox Thread
 
-&#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.
+&#x60;&#x60;done&#x60;&#x60; archives the conversation and closes its Reply task; &#x60;&#x60;open&#x60;&#x60; brings it back.  **Required scope:** &#x60;tasks:write&#x60;
 
 ### Example
 
@@ -290,7 +292,7 @@ async function example() {
   const api = new PublicInboxApi(config);
 
   const body = {
-    // string
+    // string | The conversation\'s id, from GET /inbox/threads.
     threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // UpdateThreadBody
     updateThreadBody: ...,
@@ -313,12 +315,12 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **threadId** | `string` | The conversation\&#39;s id, from GET /inbox/threads. | [Defaults to `undefined`] |
 | **updateThreadBody** | [UpdateThreadBody](UpdateThreadBody.md) |  | |
 
 ### Return type
 
-**any**
+[**Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch**](Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch.md)
 
 ### Authorization
 
@@ -333,14 +335,14 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
+| **200** | The conversation as changed, or, without commit when archiving closes a CRM task, its preview. |  -  |
 | **422** | Request failed validation. |  -  |
 | **400** | Bad request. |  -  |
 | **401** | Authentication required or invalid. |  -  |
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

@@ -15,15 +15,24 @@
 
 import * as runtime from '../runtime';
 import type {
+  ChangePreview,
   CreateTaskBody,
+  GtmTask,
   PublicApiError,
+  Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch,
   UpdateTaskBody,
 } from '../models/index';
 import {
+    ChangePreviewFromJSON,
+    ChangePreviewToJSON,
     CreateTaskBodyFromJSON,
     CreateTaskBodyToJSON,
+    GtmTaskFromJSON,
+    GtmTaskToJSON,
     PublicApiErrorFromJSON,
     PublicApiErrorToJSON,
+    Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatchFromJSON,
+    Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatchToJSON,
     UpdateTaskBodyFromJSON,
     UpdateTaskBodyToJSON,
 } from '../models/index';
@@ -58,10 +67,10 @@ export interface UpdateGtmTaskRequest {
 export class PublicGTMTasksApi extends runtime.BaseAPI {
 
     /**
-     * A task for the caller on a lead in one of the organization\'s sequences.
+     * A task for the caller on a lead in one of the organization\'s sequences.  **Required scope:** `tasks:write`
      * Create Gtm Task
      */
-    async createGtmTaskRaw(requestParameters: CreateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async createGtmTaskRaw(requestParameters: CreateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChangePreview>> {
         if (requestParameters['createTaskBody'] == null) {
             throw new runtime.RequiredError(
                 'createTaskBody',
@@ -77,7 +86,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["tasks:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -94,23 +103,20 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
             body: CreateTaskBodyToJSON(requestParameters['createTaskBody']),
         }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => ChangePreviewFromJSON(jsonValue));
     }
 
     /**
-     * A task for the caller on a lead in one of the organization\'s sequences.
+     * A task for the caller on a lead in one of the organization\'s sequences.  **Required scope:** `tasks:write`
      * Create Gtm Task
      */
-    async createGtmTask(requestParameters: CreateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+    async createGtmTask(requestParameters: CreateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChangePreview> {
         const response = await this.createGtmTaskRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
+     * One of the caller\'s tasks, as the Tasks page reads it.  **Required scope:** `sequences:read`
      * Get Gtm Task
      */
     async getGtmTaskRaw(requestParameters: GetGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -127,7 +133,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -148,6 +154,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
+     * One of the caller\'s tasks, as the Tasks page reads it.  **Required scope:** `sequences:read`
      * Get Gtm Task
      */
     async getGtmTask(requestParameters: GetGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -156,7 +163,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
-     * The caller\'s tasks, as the Tasks page lists them.
+     * The caller\'s tasks, as the Tasks page lists them.  **Required scope:** `sequences:read`
      * List Gtm Tasks
      */
     async listGtmTasksRaw(requestParameters: ListGtmTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: Array<{ [key: string]: any; }>; }>> {
@@ -178,7 +185,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -198,7 +205,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
-     * The caller\'s tasks, as the Tasks page lists them.
+     * The caller\'s tasks, as the Tasks page lists them.  **Required scope:** `sequences:read`
      * List Gtm Tasks
      */
     async listGtmTasks(requestParameters: ListGtmTasksRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: Array<{ [key: string]: any; }>; }> {
@@ -207,7 +214,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Everything new since ``since`` (up to 30 days back).
+     * Everything new since ``since`` (up to 30 days back).  **Required scope:** `sequences:read`
      * List Updates
      */
     async listUpdatesRaw(requestParameters: ListUpdatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -225,7 +232,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -245,7 +252,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Everything new since ``since`` (up to 30 days back).
+     * Everything new since ``since`` (up to 30 days back).  **Required scope:** `sequences:read`
      * List Updates
      */
     async listUpdates(requestParameters: ListUpdatesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -254,10 +261,10 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence\'s next sending day.
+     * ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence\'s next sending day.  **Required scope:** `tasks:write`
      * Update Gtm Task
      */
-    async updateGtmTaskRaw(requestParameters: UpdateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async updateGtmTaskRaw(requestParameters: UpdateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch>> {
         if (requestParameters['taskId'] == null) {
             throw new runtime.RequiredError(
                 'taskId',
@@ -280,7 +287,7 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["tasks:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -298,18 +305,14 @@ export class PublicGTMTasksApi extends runtime.BaseAPI {
             body: UpdateTaskBodyToJSON(requestParameters['updateTaskBody']),
         }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatchFromJSON(jsonValue));
     }
 
     /**
-     * ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence\'s next sending day.
+     * ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence\'s next sending day.  **Required scope:** `tasks:write`
      * Update Gtm Task
      */
-    async updateGtmTask(requestParameters: UpdateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+    async updateGtmTask(requestParameters: UpdateGtmTaskRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch> {
         const response = await this.updateGtmTaskRaw(requestParameters, initOverrides);
         return await response.value();
     }
