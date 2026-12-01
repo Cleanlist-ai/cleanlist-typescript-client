@@ -1,26 +1,27 @@
 
-# ValidationError
+# ChangePreview
 
+The answer without ``commit: true`` when the change reaches outside Cleanlist: nothing was changed or sent.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`loc` | [Array&lt;ValidationErrorLocInner&gt;](ValidationErrorLocInner.md)
-`msg` | string
-`type` | string
+`committed` | boolean
+`action` | string
+`preview` | [ChangePreviewDetails](ChangePreviewDetails.md)
 
 ## Example
 
 ```typescript
-import type { ValidationError } from '@cleanlist-ai/sdk'
+import type { ChangePreview } from '@cleanlist-ai/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "loc": null,
-  "msg": null,
-  "type": null,
-} satisfies ValidationError
+  "committed": null,
+  "action": null,
+  "preview": null,
+} satisfies ChangePreview
 
 console.log(example)
 
@@ -29,7 +30,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as ValidationError
+const exampleParsed = JSON.parse(exampleJSON) as ChangePreview
 console.log(exampleParsed)
 ```
 

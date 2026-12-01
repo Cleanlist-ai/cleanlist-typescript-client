@@ -53,7 +53,7 @@ export interface RunSmartAgentOperationRequest {
 export class PublicSmartAgentsApi extends runtime.BaseAPI {
 
     /**
-     * Poll a smart-agent run for status, progress, and per-lead output.  Returns the run\'s lifecycle `status`, a `progress` percentage, and succeeded / failed / total counters, along with a `results` array holding each lead\'s agent output (or its error). Poll this after POST /smart-agents/run until `status` is `completed` (or `failed`) — the `results` array grows as leads finish, so a still-running run returns a partial set. Access is checked via the run\'s list, and unknown or inaccessible run ids return 404. This endpoint is free and does not consume credits.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * Poll a smart-agent run for status, progress, and per-lead output.  Returns the run\'s lifecycle `status`, a `progress` percentage, and succeeded / failed / total counters, along with a `results` array holding each lead\'s agent output (or its error). Poll this after POST /smart-agents/run until `status` is `completed` (or `failed`) — the `results` array grows as leads finish, so a still-running run returns a partial set. Access is checked via the run\'s list, and unknown or inaccessible run ids return 404. This endpoint is free and does not consume credits.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:read`
      * Get smart agent results
      */
     async getSmartAgentResultsRaw(requestParameters: GetSmartAgentResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SmartAgentResultsResponse>> {
@@ -70,7 +70,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -91,7 +91,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll a smart-agent run for status, progress, and per-lead output.  Returns the run\'s lifecycle `status`, a `progress` percentage, and succeeded / failed / total counters, along with a `results` array holding each lead\'s agent output (or its error). Poll this after POST /smart-agents/run until `status` is `completed` (or `failed`) — the `results` array grows as leads finish, so a still-running run returns a partial set. Access is checked via the run\'s list, and unknown or inaccessible run ids return 404. This endpoint is free and does not consume credits.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * Poll a smart-agent run for status, progress, and per-lead output.  Returns the run\'s lifecycle `status`, a `progress` percentage, and succeeded / failed / total counters, along with a `results` array holding each lead\'s agent output (or its error). Poll this after POST /smart-agents/run until `status` is `completed` (or `failed`) — the `results` array grows as leads finish, so a still-running run returns a partial set. Access is checked via the run\'s list, and unknown or inaccessible run ids return 404. This endpoint is free and does not consume credits.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:read`
      * Get smart agent results
      */
     async getSmartAgentResults(requestParameters: GetSmartAgentResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SmartAgentResultsResponse> {
@@ -100,7 +100,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List recent smart-agent runs with live progress counters.  Returns each run\'s id, target list, agent type, status, and processed / failed / total counts so you can track in-flight and completed runs. Pass `list_id` to scope to a single list (access-checked so a known id can\'t enumerate another workspace\'s history); omit it for a caller-scoped rollup across every list you can see. This endpoint is free and does not consume credits. To read the per-lead output of any run, call GET /smart-agents/{smart_agent_task_id}.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * List recent smart-agent runs with live progress counters.  Returns each run\'s id, target list, agent type, status, and processed / failed / total counts so you can track in-flight and completed runs. Pass `list_id` to scope to a single list (access-checked so a known id can\'t enumerate another workspace\'s history); omit it for a caller-scoped rollup across every list you can see. This endpoint is free and does not consume credits. To read the per-lead output of any run, call GET /smart-agents/{smart_agent_task_id}.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:read`
      * List smart agent runs
      */
     async listSmartAgentsRaw(requestParameters: ListSmartAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListSmartAgentsResponse>> {
@@ -118,7 +118,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -138,7 +138,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * List recent smart-agent runs with live progress counters.  Returns each run\'s id, target list, agent type, status, and processed / failed / total counts so you can track in-flight and completed runs. Pass `list_id` to scope to a single list (access-checked so a known id can\'t enumerate another workspace\'s history); omit it for a caller-scoped rollup across every list you can see. This endpoint is free and does not consume credits. To read the per-lead output of any run, call GET /smart-agents/{smart_agent_task_id}.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * List recent smart-agent runs with live progress counters.  Returns each run\'s id, target list, agent type, status, and processed / failed / total counts so you can track in-flight and completed runs. Pass `list_id` to scope to a single list (access-checked so a known id can\'t enumerate another workspace\'s history); omit it for a caller-scoped rollup across every list you can see. This endpoint is free and does not consume credits. To read the per-lead output of any run, call GET /smart-agents/{smart_agent_task_id}.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:read`
      * List smart agent runs
      */
     async listSmartAgents(requestParameters: ListSmartAgentsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListSmartAgentsResponse> {
@@ -147,7 +147,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Launch an AI smart agent over the leads in a list and return a run id.  Pick an `agent_type` — `custom_ai` (your own `prompt`), `cold_intro_email` (personalized opener), or a preset research agent — and the run executes asynchronously as a smart column, one AI call per lead. Runs are metered per lead by agent type (`custom_ai` is priced from its `prompt`, so read its price from the quote; `cold_intro_email` ≈ 3 credits/lead) and require a single-use `quote_id` from POST /credits/estimate; credits are debited before dispatch. Cold intro email requires enriched profiles and an active organization email template. Scope with `lead_scope=\"subset\"` + `max_rows` for cost control. Any selection above the approval threshold (default 500 leads) is blocked with `approval_required`; this public route requires a smaller selection. The response returns immediately with `status=\"pending\"`; poll GET /smart-agents/{smart_agent_task_id} for progress and per-lead results.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * Launch an AI smart agent over the leads in a list and return a run id.  Pick an `agent_type` — `custom_ai` (your own `prompt`), `cold_intro_email` (personalized opener), or a preset research agent — and the run executes asynchronously as a smart column, one AI call per lead. Runs are metered per lead by agent type (`custom_ai` is priced from its `prompt`, so read its price from the quote; `cold_intro_email` ≈ 3 credits/lead) and require a single-use `quote_id` from POST /credits/estimate; credits are debited before dispatch. Cold intro email requires enriched profiles and an active organization email template. Scope with `lead_scope=\"subset\"` + `max_rows` for cost control. Any selection above the approval threshold (default 500 leads) is blocked with `approval_required`; this public route requires a smaller selection. The response returns immediately with `status=\"pending\"`; poll GET /smart-agents/{smart_agent_task_id} for progress and per-lead results.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:write`
      * Run a smart agent
      */
     async runSmartAgentRaw(requestParameters: RunSmartAgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RunSmartAgentResponse>> {
@@ -166,7 +166,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["smart_agents:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -187,7 +187,7 @@ export class PublicSmartAgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Launch an AI smart agent over the leads in a list and return a run id.  Pick an `agent_type` — `custom_ai` (your own `prompt`), `cold_intro_email` (personalized opener), or a preset research agent — and the run executes asynchronously as a smart column, one AI call per lead. Runs are metered per lead by agent type (`custom_ai` is priced from its `prompt`, so read its price from the quote; `cold_intro_email` ≈ 3 credits/lead) and require a single-use `quote_id` from POST /credits/estimate; credits are debited before dispatch. Cold intro email requires enriched profiles and an active organization email template. Scope with `lead_scope=\"subset\"` + `max_rows` for cost control. Any selection above the approval threshold (default 500 leads) is blocked with `approval_required`; this public route requires a smaller selection. The response returns immediately with `status=\"pending\"`; poll GET /smart-agents/{smart_agent_task_id} for progress and per-lead results.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+     * Launch an AI smart agent over the leads in a list and return a run id.  Pick an `agent_type` — `custom_ai` (your own `prompt`), `cold_intro_email` (personalized opener), or a preset research agent — and the run executes asynchronously as a smart column, one AI call per lead. Runs are metered per lead by agent type (`custom_ai` is priced from its `prompt`, so read its price from the quote; `cold_intro_email` ≈ 3 credits/lead) and require a single-use `quote_id` from POST /credits/estimate; credits are debited before dispatch. Cold intro email requires enriched profiles and an active organization email template. Scope with `lead_scope=\"subset\"` + `max_rows` for cost control. Any selection above the approval threshold (default 500 leads) is blocked with `approval_required`; this public route requires a smaller selection. The response returns immediately with `status=\"pending\"`; poll GET /smart-agents/{smart_agent_task_id} for progress and per-lead results.  **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents  **Required scope:** `smart_agents:write`
      * Run a smart agent
      */
     async runSmartAgent(requestParameters: RunSmartAgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RunSmartAgentResponse> {

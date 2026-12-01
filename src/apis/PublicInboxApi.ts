@@ -17,6 +17,8 @@ import * as runtime from '../runtime';
 import type {
   PublicApiError,
   ReplyBody,
+  Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost,
+  Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch,
   UpdateThreadBody,
 } from '../models/index';
 import {
@@ -24,6 +26,10 @@ import {
     PublicApiErrorToJSON,
     ReplyBodyFromJSON,
     ReplyBodyToJSON,
+    Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostFromJSON,
+    Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostToJSON,
+    Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatchFromJSON,
+    Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatchToJSON,
     UpdateThreadBodyFromJSON,
     UpdateThreadBodyToJSON,
 } from '../models/index';
@@ -56,7 +62,7 @@ export interface UpdateInboxThreadRequest {
 export class PublicInboxApi extends runtime.BaseAPI {
 
     /**
-     * Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).
+     * Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).  **Required scope:** `sequences:read`
      * List Inbox Threads
      */
     async listInboxThreadsRaw(requestParameters: ListInboxThreadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: Array<{ [key: string]: any; }>; }>> {
@@ -86,7 +92,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -106,7 +112,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
     }
 
     /**
-     * Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).
+     * Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).  **Required scope:** `sequences:read`
      * List Inbox Threads
      */
     async listInboxThreads(requestParameters: ListInboxThreadsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: Array<{ [key: string]: any; }>; }> {
@@ -115,6 +121,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
     }
 
     /**
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** `sequences:read`
      * Read Inbox Thread
      */
     async readInboxThreadRaw(requestParameters: ReadInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<object>> {
@@ -131,7 +138,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -152,6 +159,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
     }
 
     /**
+     * One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** `sequences:read`
      * Read Inbox Thread
      */
     async readInboxThread(requestParameters: ReadInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<object> {
@@ -160,10 +168,10 @@ export class PublicInboxApi extends runtime.BaseAPI {
     }
 
     /**
-     * Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.
+     * Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.  **Required scope:** `sequences:write`
      * Reply In Inbox Thread
      */
-    async replyInInboxThreadRaw(requestParameters: ReplyInInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async replyInInboxThreadRaw(requestParameters: ReplyInInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost>> {
         if (requestParameters['threadId'] == null) {
             throw new runtime.RequiredError(
                 'threadId',
@@ -186,7 +194,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["sequences:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -204,27 +212,23 @@ export class PublicInboxApi extends runtime.BaseAPI {
             body: ReplyBodyToJSON(requestParameters['replyBody']),
         }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostFromJSON(jsonValue));
     }
 
     /**
-     * Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.
+     * Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.  **Required scope:** `sequences:write`
      * Reply In Inbox Thread
      */
-    async replyInInboxThread(requestParameters: ReplyInInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+    async replyInInboxThread(requestParameters: ReplyInInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost> {
         const response = await this.replyInInboxThreadRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.
+     * ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.  **Required scope:** `tasks:write`
      * Update Inbox Thread
      */
-    async updateInboxThreadRaw(requestParameters: UpdateInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async updateInboxThreadRaw(requestParameters: UpdateInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch>> {
         if (requestParameters['threadId'] == null) {
             throw new runtime.RequiredError(
                 'threadId',
@@ -247,7 +251,7 @@ export class PublicInboxApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["tasks:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -265,18 +269,14 @@ export class PublicInboxApi extends runtime.BaseAPI {
             body: UpdateThreadBodyToJSON(requestParameters['updateThreadBody']),
         }, initOverrides);
 
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
+        return new runtime.JSONApiResponse(response, (jsonValue) => Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatchFromJSON(jsonValue));
     }
 
     /**
-     * ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.
+     * ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.  **Required scope:** `tasks:write`
      * Update Inbox Thread
      */
-    async updateInboxThread(requestParameters: UpdateInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+    async updateInboxThread(requestParameters: UpdateInboxThreadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch> {
         const response = await this.updateInboxThreadRaw(requestParameters, initOverrides);
         return await response.value();
     }

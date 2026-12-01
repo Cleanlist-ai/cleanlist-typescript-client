@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `people` | object
+`who` | string
 `author_urls` | Array&lt;string&gt;
 `text_phrases` | Array&lt;string&gt;
 `posted_within_days` | number
@@ -21,6 +22,7 @@ import type { PostEngagersBody } from '@cleanlist-ai/sdk'
 // TODO: Update the object below with actual values
 const example = {
   "people": null,
+  "who": null,
   "author_urls": null,
   "text_phrases": null,
   "posted_within_days": null,

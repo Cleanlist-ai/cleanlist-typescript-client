@@ -85,6 +85,12 @@ export interface SingleEnrichmentResultRead {
      * @type {string}
      * @memberof SingleEnrichmentResultRead
      */
+    phone_type?: SingleEnrichmentResultReadPhoneTypeEnum | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof SingleEnrichmentResultRead
+     */
     linkedin_url?: string | null;
     /**
      * 
@@ -124,6 +130,18 @@ export interface SingleEnrichmentResultRead {
     error?: string | null;
 }
 
+
+/**
+ * @export
+ */
+export const SingleEnrichmentResultReadPhoneTypeEnum = {
+    mobile: 'mobile',
+    direct: 'direct',
+    unknown: 'unknown'
+} as const;
+export type SingleEnrichmentResultReadPhoneTypeEnum = typeof SingleEnrichmentResultReadPhoneTypeEnum[keyof typeof SingleEnrichmentResultReadPhoneTypeEnum];
+
+
 /**
  * Check if a given object implements the SingleEnrichmentResultRead interface.
  */
@@ -151,6 +169,7 @@ export function SingleEnrichmentResultReadFromJSONTyped(json: any, ignoreDiscrim
         'email': json['email'] == null ? undefined : json['email'],
         'email_status': json['email_status'] == null ? undefined : json['email_status'],
         'phone': json['phone'] == null ? undefined : json['phone'],
+        'phone_type': json['phone_type'] == null ? undefined : json['phone_type'],
         'linkedin_url': json['linkedin_url'] == null ? undefined : json['linkedin_url'],
         'title': json['title'] == null ? undefined : json['title'],
         'company': json['company'] == null ? undefined : json['company'],
@@ -180,6 +199,7 @@ export function SingleEnrichmentResultReadToJSONTyped(value?: SingleEnrichmentRe
         'email': value['email'],
         'email_status': value['email_status'],
         'phone': value['phone'],
+        'phone_type': value['phone_type'],
         'linkedin_url': value['linkedin_url'],
         'title': value['title'],
         'company': value['company'],

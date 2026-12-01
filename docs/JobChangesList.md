@@ -1,22 +1,31 @@
 
-# HTTPValidationError
+# JobChangesList
 
+People the employment check found have left, newest check first.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`detail` | [Array&lt;ValidationError&gt;](ValidationError.md)
+`since` | string
+`job_changes` | Array&lt;object | null&gt;
+`count` | number
+`more` | boolean
+`note` | string
 
 ## Example
 
 ```typescript
-import type { HTTPValidationError } from '@cleanlist-ai/sdk'
+import type { JobChangesList } from '@cleanlist-ai/sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "detail": null,
-} satisfies HTTPValidationError
+  "since": null,
+  "job_changes": null,
+  "count": null,
+  "more": null,
+  "note": null,
+} satisfies JobChangesList
 
 console.log(example)
 
@@ -25,7 +34,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as HTTPValidationError
+const exampleParsed = JSON.parse(exampleJSON) as JobChangesList
 console.log(exampleParsed)
 ```
 

@@ -129,7 +129,7 @@ export interface UpdateListRequest {
 export class PublicLeadListsApi extends runtime.BaseAPI {
 
     /**
-     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can\'t go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can\'t go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Add leads to a list
      */
     async addLeadsToListRaw(requestParameters: AddLeadsToListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddLeadsResponse>> {
@@ -155,7 +155,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -177,7 +177,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can\'t go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can\'t go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Add leads to a list
      */
     async addLeadsToList(requestParameters: AddLeadsToListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddLeadsResponse> {
@@ -186,7 +186,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a private LeadList in the caller\'s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate\'s org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Create a private LeadList in the caller\'s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate\'s org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Create a lead list
      */
     async createListRaw(requestParameters: CreateListOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDetailResponse>> {
@@ -205,7 +205,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -226,7 +226,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a private LeadList in the caller\'s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate\'s org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Create a private LeadList in the caller\'s workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate\'s org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Create a lead list
      */
     async createList(requestParameters: CreateListOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDetailResponse> {
@@ -235,7 +235,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow\'s per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow\'s `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow\'s per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow\'s `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `lists:write`
      * Import leads from CSV
      */
     async csvImportRaw(requestParameters: CsvImportOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CsvImportResponse>> {
@@ -261,7 +261,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -283,7 +283,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow\'s per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow\'s `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow\'s per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow\'s `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `lists:write`
      * Import leads from CSV
      */
     async csvImport(requestParameters: CsvImportOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CsvImportResponse> {
@@ -292,7 +292,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal\'s delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal\'s delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
      * Delete a lead list
      */
     async deleteListRaw(requestParameters: DeleteListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteListResponse>> {
@@ -309,7 +309,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:delete", "lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -330,7 +330,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal\'s delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal\'s delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
      * Delete a lead list
      */
     async deleteList(requestParameters: DeleteListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteListResponse> {
@@ -339,7 +339,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list\'s lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+     * Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list\'s lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** `lists:write`
      * Find people at companies already in a list and import them (async)
      */
     async findPeopleRaw(requestParameters: FindPeopleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FindPeopleResponse>> {
@@ -365,7 +365,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -387,7 +387,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list\'s lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+     * Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list\'s lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** `lists:write`
      * Find people at companies already in a list and import them (async)
      */
     async findPeople(requestParameters: FindPeopleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FindPeopleResponse> {
@@ -396,7 +396,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.
+     * Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.  **Required scope:** `people:read`
      * Poll a find-people job
      */
     async findPeopleStatusRaw(requestParameters: FindPeopleStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FindPeopleStatusResponse>> {
@@ -420,7 +420,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["people:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -442,7 +442,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.
+     * Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.  **Required scope:** `people:read`
      * Poll a find-people job
      */
     async findPeopleStatus(requestParameters: FindPeopleStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FindPeopleStatusResponse> {
@@ -451,7 +451,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can\'t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can\'t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * Get a lead list
      */
     async getListRaw(requestParameters: GetListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDetailResponse>> {
@@ -468,7 +468,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -489,7 +489,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can\'t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can\'t surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * Get a lead list
      */
     async getList(requestParameters: GetListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDetailResponse> {
@@ -498,7 +498,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response\'s `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response\'s `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * List leads in a list
      */
     async listLeadsInListRaw(requestParameters: ListLeadsInListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadsPageResponse>> {
@@ -531,7 +531,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -552,7 +552,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response\'s `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response\'s `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * List leads in a list
      */
     async listLeadsInList(requestParameters: ListLeadsInListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadsPageResponse> {
@@ -561,7 +561,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * List lead lists
      */
     async listListsRaw(requestParameters: ListListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListsPageResponse>> {
@@ -583,7 +583,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -603,7 +603,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
      * List lead lists
      */
     async listLists(requestParameters: ListListsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListsPageResponse> {
@@ -612,7 +612,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
      * Remove leads from a list
      */
     async removeLeadsFromListRaw(requestParameters: RemoveLeadsFromListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RemoveLeadsResponse>> {
@@ -638,7 +638,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:delete", "lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -660,7 +660,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
      * Remove leads from a list
      */
     async removeLeadsFromList(requestParameters: RemoveLeadsFromListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RemoveLeadsResponse> {
@@ -669,7 +669,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal\'s edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal\'s edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Update a lead list
      */
     async updateListRaw(requestParameters: UpdateListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDetailResponse>> {
@@ -695,7 +695,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["lists:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -717,7 +717,7 @@ export class PublicLeadListsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal\'s edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+     * Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal\'s edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
      * Update a lead list
      */
     async updateList(requestParameters: UpdateListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDetailResponse> {

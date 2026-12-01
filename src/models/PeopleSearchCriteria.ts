@@ -359,13 +359,13 @@ export interface PeopleSearchCriteria {
      */
     twitterHandle?: string;
     /**
-     * Boolean expression over the current title using AND, OR, parentheses and quoted phrases.
+     * Boolean expression over the current title using AND, OR, parentheses and quoted phrases. Join every term with AND or OR and put a title of two or more words in double quotes: (founder OR "managing director") AND plumber.
      * @type {string}
      * @memberof PeopleSearchCriteria
      */
     titleBooleanQuery?: string;
     /**
-     * Boolean expression matched against the headline or summary.
+     * Boolean expression matched against the headline or summary, written like titleBooleanQuery: every term joined with AND or OR, a phrase of two or more words in double quotes.
      * @type {string}
      * @memberof PeopleSearchCriteria
      */
@@ -437,7 +437,7 @@ export interface PeopleSearchCriteria {
      */
     crmFilterSections?: CrmFilterSections;
     /**
-     * Cleanlist dedupe scope: off, any list in the org, or specific lists.
+     * CluGTM dedupe scope: off, any list in the org, or specific lists.
      * @type {string}
      * @memberof PeopleSearchCriteria
      */

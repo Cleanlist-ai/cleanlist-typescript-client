@@ -66,7 +66,7 @@ export interface UsageReportRequest {
 export class PublicWorkspaceApi extends runtime.BaseAPI {
 
     /**
-     * Return the current spendable credit balance for the caller\'s organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Return the current spendable credit balance for the caller\'s organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
      * Get credit balance
      */
     async creditsBalanceRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditsBalanceResponse>> {
@@ -76,7 +76,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["credits:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -96,7 +96,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return the current spendable credit balance for the caller\'s organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Return the current spendable credit balance for the caller\'s organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
      * Get credit balance
      */
     async creditsBalance(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditsBalanceResponse> {
@@ -105,7 +105,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\'t be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\'t be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
      * Estimate cost & get a signed quote
      */
     async creditsEstimateRaw(requestParameters: CreditsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EstimateCostResponse>> {
@@ -124,7 +124,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["credits:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -145,7 +145,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\'t be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\'t be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
      * Estimate cost & get a signed quote
      */
     async creditsEstimate(requestParameters: CreditsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EstimateCostResponse> {
@@ -154,7 +154,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the caller\'s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\'s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\'s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+     * List the caller\'s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\'s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\'s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
      * List API keys
      */
     async listApiKeysRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ApiKeysResponse>> {
@@ -164,7 +164,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -184,7 +184,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * List the caller\'s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\'s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\'s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+     * List the caller\'s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\'s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\'s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
      * List API keys
      */
     async listApiKeys(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ApiKeysResponse> {
@@ -193,7 +193,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * This workspace\'s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.
+     * This workspace\'s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.  **Required scope:** `admin:api_keys`
      * List API requests
      */
     async listRequestLogsRaw(requestParameters: ListRequestLogsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RequestLogsResponse>> {
@@ -223,7 +223,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -243,7 +243,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * This workspace\'s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.
+     * This workspace\'s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.  **Required scope:** `admin:api_keys`
      * List API requests
      */
     async listRequestLogs(requestParameters: ListRequestLogsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RequestLogsResponse> {
@@ -252,7 +252,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Aggregate this organization\'s public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Aggregate this organization\'s public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `admin:api_keys`
      * Get usage report
      */
     async usageReportRaw(requestParameters: UsageReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UsageReportResponse>> {
@@ -270,7 +270,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["admin:api_keys"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -290,7 +290,7 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Aggregate this organization\'s public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+     * Aggregate this organization\'s public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `admin:api_keys`
      * Get usage report
      */
     async usageReport(requestParameters: UsageReportRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UsageReportResponse> {

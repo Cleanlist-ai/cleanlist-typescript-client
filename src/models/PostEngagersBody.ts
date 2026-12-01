@@ -26,6 +26,12 @@ export interface PostEngagersBody {
      */
     people: object;
     /**
+     * "engagers": the people who reacted or commented. "authors": the people who wrote the posts.
+     * @type {string}
+     * @memberof PostEngagersBody
+     */
+    who?: PostEngagersBodyWhoEnum;
+    /**
      * 
      * @type {Array<string>}
      * @memberof PostEngagersBody
@@ -57,6 +63,17 @@ export interface PostEngagersBody {
     quote_id?: string | null;
 }
 
+
+/**
+ * @export
+ */
+export const PostEngagersBodyWhoEnum = {
+    engagers: 'engagers',
+    authors: 'authors'
+} as const;
+export type PostEngagersBodyWhoEnum = typeof PostEngagersBodyWhoEnum[keyof typeof PostEngagersBodyWhoEnum];
+
+
 /**
  * Check if a given object implements the PostEngagersBody interface.
  */
@@ -76,6 +93,7 @@ export function PostEngagersBodyFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'people': json['people'],
+        'who': json['who'] == null ? undefined : json['who'],
         'author_urls': json['author_urls'] == null ? undefined : json['author_urls'],
         'text_phrases': json['text_phrases'] == null ? undefined : json['text_phrases'],
         'posted_within_days': json['posted_within_days'] == null ? undefined : json['posted_within_days'],
@@ -96,6 +114,7 @@ export function PostEngagersBodyToJSONTyped(value?: PostEngagersBody | null, ign
     return {
         
         'people': value['people'],
+        'who': value['who'],
         'author_urls': value['author_urls'],
         'text_phrases': value['text_phrases'],
         'posted_within_days': value['posted_within_days'],

@@ -22,7 +22,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Create Gtm Agent
 
-A draft agent, off, with no play, owned by the caller, with any settings.
+A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 
@@ -89,7 +89,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -102,7 +102,7 @@ example().catch(console.error);
 
 Get Gtm Agent
 
-One agent, with its plays and status.
+One agent, with its plays and status.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -122,7 +122,7 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The GTM agent\'s id.
     agentId: agentId_example,
   } satisfies GetGtmAgentRequest;
 
@@ -143,7 +143,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | `string` |  | [Defaults to `undefined`] |
+| **agentId** | `string` | The GTM agent\&#39;s id. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -169,7 +169,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -182,7 +182,7 @@ example().catch(console.error);
 
 Get Gtm Run
 
-One run: its status, counts and per-step stats.
+One run: its status, counts and per-step stats.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -202,7 +202,7 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The run\'s id.
     runId: runId_example,
   } satisfies GetGtmRunRequest;
 
@@ -223,7 +223,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **runId** | `string` |  | [Defaults to `undefined`] |
+| **runId** | `string` | The run\&#39;s id. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -249,7 +249,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -262,7 +262,7 @@ example().catch(console.error);
 
 List Gtm Agent Runs
 
-The agent\&#39;s runs, newest first.
+The agent\&#39;s runs, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -282,7 +282,7 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The GTM agent\'s id.
     agentId: agentId_example,
   } satisfies ListGtmAgentRunsRequest;
 
@@ -303,7 +303,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | `string` |  | [Defaults to `undefined`] |
+| **agentId** | `string` | The GTM agent\&#39;s id. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -329,7 +329,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -342,7 +342,7 @@ example().catch(console.error);
 
 List Gtm Agents
 
-This organization\&#39;s agents, newest first.
+This organization\&#39;s agents, newest first.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -400,7 +400,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -414,7 +414,7 @@ This endpoint does not need any parameter.
 
 List Gtm Run Records
 
-A page of the run\&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.
+A page of the run\&#39;s records, and with &#x60;&#x60;include&#x3D;outputs&#x60;&#x60; what each step wrote for them.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -434,15 +434,15 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The run\'s id.
     runId: runId_example,
-    // string (optional)
+    // string | Only records at this step of the play. (optional)
     nodeId: nodeId_example,
-    // string (optional)
+    // string | Only records in this status. (optional)
     status: status_example,
-    // string (optional)
+    // string | next_cursor from the previous page. (optional)
     cursor: cursor_example,
-    // number (optional)
+    // number | Records per page, 1-500. (optional)
     limit: 56,
     // 'outputs' | `outputs` adds each record\'s step outputs. (optional)
     include: include_example,
@@ -465,11 +465,11 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **runId** | `string` |  | [Defaults to `undefined`] |
-| **nodeId** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **status** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **cursor** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `100`] |
+| **runId** | `string` | The run\&#39;s id. | [Defaults to `undefined`] |
+| **nodeId** | `string` | Only records at this step of the play. | [Optional] [Defaults to `undefined`] |
+| **status** | `string` | Only records in this status. | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` | next_cursor from the previous page. | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` | Records per page, 1-500. | [Optional] [Defaults to `100`] |
 | **include** | `outputs` | &#x60;outputs&#x60; adds each record\&#39;s step outputs. | [Optional] [Defaults to `undefined`] [Enum: outputs] |
 
 ### Return type
@@ -496,7 +496,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -509,7 +509,7 @@ example().catch(console.error);
 
 Patch Gtm Agent
 
-Change the name, settings or schedule, by the portal\&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.
+Change the name, settings or schedule, by the portal\&#39;s PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 
@@ -529,7 +529,7 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The GTM agent\'s id.
     agentId: agentId_example,
     // PatchGtmAgentBody
     patchGtmAgentBody: ...,
@@ -552,7 +552,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | `string` |  | [Defaults to `undefined`] |
+| **agentId** | `string` | The GTM agent\&#39;s id. | [Defaults to `undefined`] |
 | **patchGtmAgentBody** | [PatchGtmAgentBody](PatchGtmAgentBody.md) |  | |
 
 ### Return type
@@ -579,7 +579,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -592,7 +592,7 @@ example().catch(console.error);
 
 Run Gtm Agent
 
-Start one live run of the agent\&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.
+Start one live run of the agent\&#39;s play now: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its play needs. Answers &#x60;&#x60;{run_id, agent_id, status, message}&#x60;&#x60;, or &#x60;&#x60;queued&#x60;&#x60; with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 
@@ -612,11 +612,11 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The GTM agent\'s id.
     agentId: agentId_example,
     // RunGtmAgentBody
     runGtmAgentBody: ...,
-    // string (optional)
+    // string | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
     xConfirmChannel: xConfirmChannel_example,
   } satisfies RunGtmAgentRequest;
 
@@ -637,9 +637,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | `string` |  | [Defaults to `undefined`] |
+| **agentId** | `string` | The GTM agent\&#39;s id. | [Defaults to `undefined`] |
 | **runGtmAgentBody** | [RunGtmAgentBody](RunGtmAgentBody.md) |  | |
-| **xConfirmChannel** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xConfirmChannel** | `string` | Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -665,7 +665,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -678,7 +678,7 @@ example().catch(console.error);
 
 Set Gtm Agent Status
 
-Turn an agent off, or on with the On toggle\&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).
+Turn an agent off, or on with the On toggle\&#39;s checks: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval its plays need (see the module note).  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 
@@ -698,11 +698,11 @@ async function example() {
   const api = new PublicGTMAgentsApi(config);
 
   const body = {
-    // string
+    // string | The GTM agent\'s id.
     agentId: agentId_example,
     // GtmAgentStatusBody
     gtmAgentStatusBody: ...,
-    // string (optional)
+    // string | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
     xConfirmChannel: xConfirmChannel_example,
   } satisfies SetGtmAgentStatusRequest;
 
@@ -723,9 +723,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **agentId** | `string` |  | [Defaults to `undefined`] |
+| **agentId** | `string` | The GTM agent\&#39;s id. | [Defaults to `undefined`] |
 | **gtmAgentStatusBody** | [GtmAgentStatusBody](GtmAgentStatusBody.md) |  | |
-| **xConfirmChannel** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xConfirmChannel** | `string` | Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -751,7 +751,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

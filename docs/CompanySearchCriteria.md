@@ -12,6 +12,7 @@ Name | Type
 `domain` | string
 `industriesInclude` | Array&lt;string&gt;
 `naicsCodes` | Array&lt;string&gt;
+`technologies` | Array&lt;string&gt;
 `headcountRanges` | Array&lt;string&gt;
 `revenueMin` | string
 `revenueMax` | string
@@ -80,6 +81,7 @@ const example = {
   "domain": null,
   "industriesInclude": null,
   "naicsCodes": null,
+  "technologies": null,
   "headcountRanges": null,
   "revenueMin": null,
   "revenueMax": null,

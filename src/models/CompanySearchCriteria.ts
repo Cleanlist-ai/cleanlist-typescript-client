@@ -65,6 +65,12 @@ export interface CompanySearchCriteria {
      */
     naicsCodes?: Array<string>;
     /**
+     * Technologies the company uses, by exact name from the technology lookup (Outreach, Snowflake), detected from its website and job posts. Any listed technology matches.
+     * @type {Array<string>}
+     * @memberof CompanySearchCriteria
+     */
+    technologies?: Array<string>;
+    /**
      * Headcount buckets to include (1-10 through 10001+), OR-ed.
      * @type {Array<string>}
      * @memberof CompanySearchCriteria
@@ -440,6 +446,7 @@ export function CompanySearchCriteriaFromJSONTyped(json: any, ignoreDiscriminato
         'domain': json['domain'] == null ? undefined : json['domain'],
         'industriesInclude': json['industriesInclude'] == null ? undefined : json['industriesInclude'],
         'naicsCodes': json['naicsCodes'] == null ? undefined : json['naicsCodes'],
+        'technologies': json['technologies'] == null ? undefined : json['technologies'],
         'headcountRanges': json['headcountRanges'] == null ? undefined : json['headcountRanges'],
         'revenueMin': json['revenueMin'] == null ? undefined : json['revenueMin'],
         'revenueMax': json['revenueMax'] == null ? undefined : json['revenueMax'],
@@ -514,6 +521,7 @@ export function CompanySearchCriteriaToJSONTyped(value?: CompanySearchCriteria |
         'domain': value['domain'],
         'industriesInclude': value['industriesInclude'],
         'naicsCodes': value['naicsCodes'],
+        'technologies': value['technologies'],
         'headcountRanges': value['headcountRanges'],
         'revenueMin': value['revenueMin'],
         'revenueMax': value['revenueMax'],

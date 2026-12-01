@@ -19,7 +19,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Get credit balance
 
-Return the current spendable credit balance for the caller\&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+Return the current spendable credit balance for the caller\&#39;s organization. Reads the authoritative &#x60;organizations.credits_count&#x60; and returns it with a short &#x60;agent_instructions&#x60; nudge summarizing remaining credits. Requires the &#x60;credits:read&#x60; scope and deducts no credits itself. Use this before large operations, and pair it with &#x60;POST /credits/estimate&#x60; to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
 
 ### Example
 
@@ -77,7 +77,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -91,7 +91,7 @@ This endpoint does not need any parameter.
 
 Estimate cost &amp; get a signed quote
 
-Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+Pre-flight a paid operation and mint a signed, single-use &#x60;quote_id&#x60;. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (&#x60;enrich_list&#x60;, &#x60;run_smart_agent&#x60;, &#x60;sync_to_crm&#x60;, &#x60;sync_to_sequencer&#x60;, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can\&#39;t be replayed against a large job. Requires the &#x60;credits:read&#x60; scope; estimating itself is free, and the response reports whether the org has &#x60;sufficient&#x60; credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;credits:read&#x60;
 
 ### Example
 
@@ -158,7 +158,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -171,7 +171,7 @@ example().catch(console.error);
 
 List API keys
 
-List the caller\&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+List the caller\&#39;s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\&#39;s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\&#39;s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** &#x60;admin:api_keys&#x60;
 
 ### Example
 
@@ -229,7 +229,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -243,7 +243,7 @@ This endpoint does not need any parameter.
 
 List API requests
 
-This workspace\&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.
+This workspace\&#39;s API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with &#x60;next_cursor&#x60;. Requires &#x60;admin:api_keys&#x60; and deducts no credits.  **Required scope:** &#x60;admin:api_keys&#x60;
 
 ### Example
 
@@ -269,7 +269,7 @@ async function example() {
     status: status_example,
     // string | Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
     path: path_example,
-    // number (optional)
+    // number | Requests per page, 1-200. (optional)
     limit: 56,
     // string | next_cursor from the previous page. (optional)
     cursor: cursor_example,
@@ -295,7 +295,7 @@ example().catch(console.error);
 | **since** | `Date` | Only requests at or after this ISO 8601 time. | [Optional] [Defaults to `undefined`] |
 | **status** | `string` | An exact status code (429) or a class (4xx). | [Optional] [Defaults to `undefined`] |
 | **path** | `string` | Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `50`] |
+| **limit** | `number` | Requests per page, 1-200. | [Optional] [Defaults to `50`] |
 | **cursor** | `string` | next_cursor from the previous page. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
@@ -322,7 +322,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -335,7 +335,7 @@ example().catch(console.error);
 
 Get usage report
 
-Aggregate this organization\&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+Aggregate this organization\&#39;s public-API request log over the last &#x60;days&#x60; (1-365, default 7), grouped by &#x60;tool&#x60;, &#x60;key&#x60;, &#x60;day&#x60;, or &#x60;error&#x60;. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the &#x60;admin:api_keys&#x60; scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, &#x60;group_by&#x3D;\&quot;tool\&quot;&#x60; buckets by request path and &#x60;credits_spent&#x60; is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** &#x60;admin:api_keys&#x60;
 
 ### Example
 
@@ -355,9 +355,9 @@ async function example() {
   const api = new PublicWorkspaceApi(config);
 
   const body = {
-    // number (optional)
+    // number | Days back to report, 1-365. (optional)
     days: 56,
-    // 'tool' | 'key' | 'day' | 'error' (optional)
+    // 'tool' | 'key' | 'day' | 'error' | Bucket by tool (request path), API key, day or error. (optional)
     groupBy: groupBy_example,
   } satisfies UsageReportRequest;
 
@@ -378,8 +378,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **days** | `number` |  | [Optional] [Defaults to `7`] |
-| **groupBy** | `tool`, `key`, `day`, `error` |  | [Optional] [Defaults to `&#39;tool&#39;`] [Enum: tool, key, day, error] |
+| **days** | `number` | Days back to report, 1-365. | [Optional] [Defaults to `7`] |
+| **groupBy** | `tool`, `key`, `day`, `error` | Bucket by tool (request path), API key, day or error. | [Optional] [Defaults to `&#39;tool&#39;`] [Enum: tool, key, day, error] |
 
 ### Return type
 
@@ -405,7 +405,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -476,7 +476,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |

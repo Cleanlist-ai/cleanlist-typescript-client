@@ -26,7 +26,7 @@ export interface ApiKeyInfo {
      */
     key_id: string;
     /**
-     * Non-secret leading segment of the key, used for at-a-glance identification. Cleanlist keys are `clapi_`.
+     * Non-secret leading segment of the key, used for at-a-glance identification. CluGTM keys are `clapi_`.
      * @type {string}
      * @memberof ApiKeyInfo
      */

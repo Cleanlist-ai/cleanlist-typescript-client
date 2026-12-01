@@ -95,7 +95,7 @@ export interface EnrichmentStatusRequest {
 export class PublicEnrichmentApi extends runtime.BaseAPI {
 
     /**
-     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
      * Look up a batch of companies
      */
     async batchCompaniesLookupRaw(requestParameters: BatchCompaniesLookupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BatchLookupResponse>> {
@@ -114,7 +114,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -135,7 +135,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
      * Look up a batch of companies
      */
     async batchCompaniesLookup(requestParameters: BatchCompaniesLookupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BatchLookupResponse> {
@@ -144,7 +144,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead\'s values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead\'s values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
      * Look up a batch of people
      */
     async batchPeopleLookupRaw(requestParameters: BatchPeopleLookupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BatchLookupResponse>> {
@@ -163,7 +163,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -184,7 +184,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead\'s values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead\'s values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
      * Look up a batch of people
      */
     async batchPeopleLookup(requestParameters: BatchPeopleLookupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BatchLookupResponse> {
@@ -193,7 +193,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task\'s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task\'s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich entities from a prior task
      */
     async enrichByTaskRaw(requestParameters: EnrichByTaskOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EnrichByTaskResponse>> {
@@ -212,7 +212,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -233,7 +233,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task\'s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task\'s entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich entities from a prior task
      */
     async enrichByTask(requestParameters: EnrichByTaskOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnrichByTaskResponse> {
@@ -242,7 +242,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a company
      */
     async enrichCompanyRaw(requestParameters: EnrichCompanyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EnrichCompanyResponse>> {
@@ -261,7 +261,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -282,7 +282,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a company
      */
     async enrichCompany(requestParameters: EnrichCompanyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnrichCompanyResponse> {
@@ -291,7 +291,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote\'s `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote\'s `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a whole lead list
      */
     async enrichListRaw(requestParameters: EnrichListOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EnrichListResponse>> {
@@ -310,7 +310,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -331,7 +331,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote\'s `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote\'s `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a whole lead list
      */
     async enrichList(requestParameters: EnrichListOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnrichListResponse> {
@@ -340,7 +340,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn\'t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn\'t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a single person
      */
     async enrichPersonRaw(requestParameters: EnrichPersonOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EnrichPersonResponse>> {
@@ -359,7 +359,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -380,7 +380,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn\'t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+     * Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn\'t require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
      * Enrich a single person
      */
     async enrichPerson(requestParameters: EnrichPersonOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EnrichPersonResponse> {
@@ -389,7 +389,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:read`
      * Poll an enrichment workflow
      */
     async enrichmentStatusRaw(requestParameters: EnrichmentStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorkflowStatusResponse>> {
@@ -418,7 +418,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
-            const tokenString = await token("HTTPBearer", []);
+            const tokenString = await token("HTTPBearer", ["enrich:read"]);
 
             if (tokenString) {
                 headerParameters["Authorization"] = `Bearer ${tokenString}`;
@@ -439,7 +439,7 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
     }
 
     /**
-     * Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+     * Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:read`
      * Poll an enrichment workflow
      */
     async enrichmentStatus(requestParameters: EnrichmentStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorkflowStatusResponse> {

@@ -17,7 +17,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Buying Committee
 
-The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 
@@ -84,7 +84,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -97,7 +97,7 @@ example().catch(console.error);
 
 List Meetings
 
-Synced calls newest first (default: the last 30 days).
+Synced calls newest first (default: the last 30 days).  **Required scope:** &#x60;crm:read&#x60;
 
 ### Example
 
@@ -117,13 +117,13 @@ async function example() {
   const api = new PublicAccountsDataApi(config);
 
   const body = {
-    // string (optional)
+    // string | An ISO time or a day; default 30 days ago. (optional)
     since: since_example,
-    // string (optional)
+    // string | Only calls with this account\'s domain. (optional)
     accountDomain: accountDomain_example,
-    // string (optional)
+    // string | Only calls this person attended. (optional)
     personEmail: personEmail_example,
-    // number (optional)
+    // number | Most calls to return. (optional)
     limit: 56,
   } satisfies ListMeetingsRequest;
 
@@ -144,10 +144,10 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **since** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **accountDomain** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **personEmail** | `string` |  | [Optional] [Defaults to `undefined`] |
-| **limit** | `number` |  | [Optional] [Defaults to `25`] |
+| **since** | `string` | An ISO time or a day; default 30 days ago. | [Optional] [Defaults to `undefined`] |
+| **accountDomain** | `string` | Only calls with this account\&#39;s domain. | [Optional] [Defaults to `undefined`] |
+| **personEmail** | `string` | Only calls this person attended. | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` | Most calls to return. | [Optional] [Defaults to `25`] |
 
 ### Return type
 
@@ -173,7 +173,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -186,7 +186,7 @@ example().catch(console.error);
 
 Org Structure
 
-A company\&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+A company\&#39;s leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** &#x60;people:read&#x60;
 
 ### Example
 
@@ -206,7 +206,7 @@ async function example() {
   const api = new PublicAccountsDataApi(config);
 
   const body = {
-    // string
+    // string | The company\'s name or domain.
     company: company_example,
   } satisfies OrgStructureRequest;
 
@@ -227,7 +227,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **company** | `string` |  | [Defaults to `undefined`] |
+| **company** | `string` | The company\&#39;s name or domain. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -253,7 +253,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -266,7 +266,7 @@ example().catch(console.error);
 
 Read Meeting
 
-One call\&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).
+One call\&#39;s summary, action items and attendees; the transcript too with &#x60;&#x60;transcript&#x3D;true&#x60;&#x60; (Fireflies and Fathom).  **Required scope:** &#x60;crm:read&#x60;
 
 ### Example
 
@@ -286,9 +286,9 @@ async function example() {
   const api = new PublicAccountsDataApi(config);
 
   const body = {
-    // string
+    // string | The call\'s id, from GET /meetings.
     meetingId: meetingId_example,
-    // boolean (optional)
+    // boolean | Include the transcript (Fireflies and Fathom calls). (optional)
     transcript: true,
   } satisfies ReadMeetingRequest;
 
@@ -309,8 +309,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **meetingId** | `string` |  | [Defaults to `undefined`] |
-| **transcript** | `boolean` |  | [Optional] [Defaults to `false`] |
+| **meetingId** | `string` | The call\&#39;s id, from GET /meetings. | [Defaults to `undefined`] |
+| **transcript** | `boolean` | Include the transcript (Fireflies and Fathom calls). | [Optional] [Defaults to `false`] |
 
 ### Return type
 
@@ -336,7 +336,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 

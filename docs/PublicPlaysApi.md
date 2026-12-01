@@ -16,7 +16,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 
 Get Play Event
 
-A record a play run admitted: whether a run took it yet, and which.
+A record a play run admitted: whether a run took it yet, and which.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -36,9 +36,9 @@ async function example() {
   const api = new PublicPlaysApi(config);
 
   const body = {
-    // string
+    // string | The play\'s id, from GET /plays.
     playbookId: playbookId_example,
-    // string
+    // string | The event id a play run returned.
     eventId: eventId_example,
   } satisfies GetPlayEventRequest;
 
@@ -59,8 +59,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **playbookId** | `string` |  | [Defaults to `undefined`] |
-| **eventId** | `string` |  | [Defaults to `undefined`] |
+| **playbookId** | `string` | The play\&#39;s id, from GET /plays. | [Defaults to `undefined`] |
+| **eventId** | `string` | The event id a play run returned. | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -86,7 +86,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
@@ -99,7 +99,7 @@ example().catch(console.error);
 
 List Plays
 
-This organization\&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+This organization\&#39;s agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** &#x60;smart_agents:read&#x60;
 
 ### Example
 
@@ -157,7 +157,7 @@ This endpoint does not need any parameter.
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 | **422** | Request failed validation. |  -  |
@@ -171,7 +171,7 @@ This endpoint does not need any parameter.
 
 Run Play
 
-Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.
+Run the play on one record made of &#x60;&#x60;inputs&#x60;&#x60;, as its webhook would: a preview without &#x60;&#x60;commit&#x60;&#x60;, and with it a quote and the approval the play needs.  **Required scope:** &#x60;smart_agents:write&#x60;
 
 ### Example
 
@@ -191,11 +191,11 @@ async function example() {
   const api = new PublicPlaysApi(config);
 
   const body = {
-    // string
+    // string | The play\'s id, from GET /plays.
     playbookId: playbookId_example,
     // RunPlayBody
     runPlayBody: ...,
-    // string (optional)
+    // string | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
     xConfirmChannel: xConfirmChannel_example,
   } satisfies RunPlayRequest;
 
@@ -216,9 +216,9 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **playbookId** | `string` |  | [Defaults to `undefined`] |
+| **playbookId** | `string` | The play\&#39;s id, from GET /plays. | [Defaults to `undefined`] |
 | **runPlayBody** | [RunPlayBody](RunPlayBody.md) |  | |
-| **xConfirmChannel** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **xConfirmChannel** | `string` | Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -244,7 +244,7 @@ example().catch(console.error);
 | **403** | Permission denied or feature not enabled. |  -  |
 | **404** | Resource not found. |  -  |
 | **409** | Resource conflict. |  -  |
-| **429** | Rate limited. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
 
