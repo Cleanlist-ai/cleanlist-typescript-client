@@ -14,6 +14,7 @@ Name | Type
 `row_count` | number
 `filter_hash` | string
 `available_credits` | number
+`credits_to_hold` | number
 `sufficient` | boolean
 `effects` | Array&lt;string&gt;
 `required_scopes` | Array&lt;string&gt;
@@ -33,6 +34,7 @@ const example = {
   "row_count": null,
   "filter_hash": null,
   "available_credits": null,
+  "credits_to_hold": null,
   "sufficient": null,
   "effects": null,
   "required_scopes": null,

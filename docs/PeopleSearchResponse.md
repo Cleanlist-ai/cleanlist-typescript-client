@@ -24,6 +24,7 @@ Name | Type
 `total` | number
 `cursor` | string
 `credits_charged` | number
+`search_meter` | Array&lt;object&gt;
 `truncation_warning` | string
 
 ## Example
@@ -51,6 +52,7 @@ const example = {
   "total": null,
   "cursor": null,
   "credits_charged": null,
+  "search_meter": null,
   "truncation_warning": null,
 } satisfies PeopleSearchResponse
 

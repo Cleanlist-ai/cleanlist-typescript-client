@@ -151,11 +151,17 @@ export interface PeopleSearchResponse {
      */
     cursor?: string | null;
     /**
-     * Credits this page cost: 0 unless the org has a per-row search price.
+     * Credits this page cost: the org's per-row search price if it has one, plus the credits a page past the records allowance costs.
      * @type {number}
      * @memberof PeopleSearchResponse
      */
     credits_charged: number;
+    /**
+     * 
+     * @type {Array<object>}
+     * @memberof PeopleSearchResponse
+     */
+    search_meter?: Array<object> | null;
     /**
      * 
      * @type {string}
@@ -212,6 +218,7 @@ export function PeopleSearchResponseFromJSONTyped(json: any, ignoreDiscriminator
         'total': json['total'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
         'credits_charged': json['credits_charged'],
+        'search_meter': json['search_meter'] == null ? undefined : json['search_meter'],
         'truncation_warning': json['truncation_warning'] == null ? undefined : json['truncation_warning'],
     };
 }
@@ -245,6 +252,7 @@ export function PeopleSearchResponseToJSONTyped(value?: PeopleSearchResponse | n
         'total': value['total'],
         'cursor': value['cursor'],
         'credits_charged': value['credits_charged'],
+        'search_meter': value['search_meter'],
         'truncation_warning': value['truncation_warning'],
     };
 }

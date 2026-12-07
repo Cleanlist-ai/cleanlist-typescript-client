@@ -14,10 +14,9 @@
 
 import { mapValues } from '../runtime';
 /**
- * Minimal balance shape. The MCP `check_credits` description tells
- * the agent to direct the user to billing for plan/renewal info, so
- * we deliberately don't ship plan_slug / renew_at here even though
- * callers might want them — keep the contract tight.
+ * The balance, and on an AppSumo deal when its monthly credits next
+ * refill and how many of the balance expire then, so an agent can plan
+ * spend around the refill.
  * @export
  * @interface CreditsBalanceResponse
  */
@@ -64,6 +63,24 @@ export interface CreditsBalanceResponse {
      * @memberof CreditsBalanceResponse
      */
     credits: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof CreditsBalanceResponse
+     */
+    monthly_credits?: number | null;
+    /**
+     * 
+     * @type {Date}
+     * @memberof CreditsBalanceResponse
+     */
+    next_refill_at?: Date | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof CreditsBalanceResponse
+     */
+    credits_expiring_at_refill?: number | null;
 }
 
 /**
@@ -92,6 +109,9 @@ export function CreditsBalanceResponseFromJSONTyped(json: any, ignoreDiscriminat
         'message': json['message'] == null ? undefined : json['message'],
         'organization_id': json['organization_id'],
         'credits': json['credits'],
+        'monthly_credits': json['monthly_credits'] == null ? undefined : json['monthly_credits'],
+        'next_refill_at': json['next_refill_at'] == null ? undefined : (new Date(json['next_refill_at'])),
+        'credits_expiring_at_refill': json['credits_expiring_at_refill'] == null ? undefined : json['credits_expiring_at_refill'],
     };
 }
 
@@ -113,6 +133,9 @@ export function CreditsBalanceResponseToJSONTyped(value?: CreditsBalanceResponse
         'message': value['message'],
         'organization_id': value['organization_id'],
         'credits': value['credits'],
+        'monthly_credits': value['monthly_credits'],
+        'next_refill_at': value['next_refill_at'] == null ? value['next_refill_at'] : value['next_refill_at'].toISOString(),
+        'credits_expiring_at_refill': value['credits_expiring_at_refill'],
     };
 }
 

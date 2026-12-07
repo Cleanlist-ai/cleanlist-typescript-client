@@ -131,6 +131,8 @@ export * from './Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch';
 export * from './Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch';
 export * from './ResponseRunPlayApiV2PlaysPlaybookIdRunsPost';
 export * from './ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost';
+export * from './ReversePhoneRequest';
+export * from './ReversePhoneResponse';
 export * from './RunDetailDto';
 export * from './RunGtmAgentBody';
 export * from './RunPlayBody';

@@ -162,6 +162,12 @@ export interface WorkflowStatusResponse {
     results_next_offset?: number | null;
     /**
      * 
+     * @type {{ [key: string]: number; }}
+     * @memberof WorkflowStatusResponse
+     */
+    outcomes?: { [key: string]: number; } | null;
+    /**
+     * 
      * @type {number}
      * @memberof WorkflowStatusResponse
      */
@@ -225,6 +231,7 @@ export function WorkflowStatusResponseFromJSONTyped(json: any, ignoreDiscriminat
         'result': json['result'] == null ? undefined : SingleEnrichmentResultReadFromJSON(json['result']),
         'results': json['results'] == null ? undefined : ((json['results'] as Array<any>).map(BulkContactResultFromJSON)),
         'results_next_offset': json['results_next_offset'] == null ? undefined : json['results_next_offset'],
+        'outcomes': json['outcomes'] == null ? undefined : json['outcomes'],
         'credits_charged': json['credits_charged'] == null ? undefined : json['credits_charged'],
         'credits_refunded': json['credits_refunded'] == null ? undefined : json['credits_refunded'],
     };
@@ -262,6 +269,7 @@ export function WorkflowStatusResponseToJSONTyped(value?: WorkflowStatusResponse
         'result': SingleEnrichmentResultReadToJSON(value['result']),
         'results': value['results'] == null ? undefined : ((value['results'] as Array<any>).map(BulkContactResultToJSON)),
         'results_next_offset': value['results_next_offset'],
+        'outcomes': value['outcomes'],
         'credits_charged': value['credits_charged'],
         'credits_refunded': value['credits_refunded'],
     };

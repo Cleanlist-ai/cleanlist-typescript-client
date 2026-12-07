@@ -27,6 +27,7 @@ Name | Type
 `result` | [SingleEnrichmentResultRead](SingleEnrichmentResultRead.md)
 `results` | [Array&lt;BulkContactResult&gt;](BulkContactResult.md)
 `results_next_offset` | number
+`outcomes` | { [key: string]: number; }
 `credits_charged` | number
 `credits_refunded` | number
 
@@ -58,6 +59,7 @@ const example = {
   "result": null,
   "results": null,
   "results_next_offset": null,
+  "outcomes": null,
   "credits_charged": null,
   "credits_refunded": null,
 } satisfies WorkflowStatusResponse

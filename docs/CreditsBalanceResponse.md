@@ -1,7 +1,7 @@
 
 # CreditsBalanceResponse
 
-Minimal balance shape. The MCP `check_credits` description tells the agent to direct the user to billing for plan/renewal info, so we deliberately don\'t ship plan_slug / renew_at here even though callers might want them — keep the contract tight.
+The balance, and on an AppSumo deal when its monthly credits next refill and how many of the balance expire then, so an agent can plan spend around the refill.
 
 ## Properties
 
@@ -14,6 +14,9 @@ Name | Type
 `message` | string
 `organization_id` | string
 `credits` | number
+`monthly_credits` | number
+`next_refill_at` | Date
+`credits_expiring_at_refill` | number
 
 ## Example
 
@@ -29,6 +32,9 @@ const example = {
   "message": null,
   "organization_id": null,
   "credits": null,
+  "monthly_credits": null,
+  "next_refill_at": null,
+  "credits_expiring_at_refill": null,
 } satisfies CreditsBalanceResponse
 
 console.log(example)

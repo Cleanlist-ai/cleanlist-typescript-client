@@ -43,6 +43,12 @@ export interface BatchPeopleLookupRequest {
      * @memberof BatchPeopleLookupRequest
      */
     lead_list_id?: string | null;
+    /**
+     * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. `fields` must include `email` or `phone`.
+     * @type {boolean}
+     * @memberof BatchPeopleLookupRequest
+     */
+    records_only?: boolean;
 }
 
 
@@ -80,6 +86,7 @@ export function BatchPeopleLookupRequestFromJSONTyped(json: any, ignoreDiscrimin
         'fields': json['fields'],
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
         'lead_list_id': json['lead_list_id'] == null ? undefined : json['lead_list_id'],
+        'records_only': json['records_only'] == null ? undefined : json['records_only'],
     };
 }
 
@@ -98,6 +105,7 @@ export function BatchPeopleLookupRequestToJSONTyped(value?: BatchPeopleLookupReq
         'fields': value['fields'],
         'quote_id': value['quote_id'],
         'lead_list_id': value['lead_list_id'],
+        'records_only': value['records_only'],
     };
 }
 

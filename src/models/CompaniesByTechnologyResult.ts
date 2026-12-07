@@ -21,10 +21,10 @@ import { mapValues } from '../runtime';
 export interface CompaniesByTechnologyResult {
     /**
      * Each company: company_id, name, domain, linkedin_url and technologies.
-     * @type {Array<object>}
+     * @type {Array<object | null>}
      * @memberof CompaniesByTechnologyResult
      */
-    companies: Array<object>;
+    companies: Array<object | null>;
     /**
      * How many companies came back.
      * @type {number}

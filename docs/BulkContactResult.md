@@ -11,6 +11,8 @@ Name | Type
 `status` | string
 `failure_class` | string
 `lead` | [LeadRow](LeadRow.md)
+`input` | object
+`outcome` | string
 
 ## Example
 
@@ -23,6 +25,8 @@ const example = {
   "status": null,
   "failure_class": null,
   "lead": null,
+  "input": null,
+  "outcome": null,
 } satisfies BulkContactResult
 
 console.log(example)

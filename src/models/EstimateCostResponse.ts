@@ -68,7 +68,13 @@ export interface EstimateCostResponse {
      */
     available_credits: number;
     /**
-     * True when `available_credits >= estimated_cost`. False signals the org must top up at billing before the operation can run.
+     * 
+     * @type {number}
+     * @memberof EstimateCostResponse
+     */
+    credits_to_hold?: number | null;
+    /**
+     * True when `available_credits >= credits_to_hold`. False signals the org must top up at billing before the operation can run.
      * @type {boolean}
      * @memberof EstimateCostResponse
      */
@@ -120,6 +126,7 @@ export function EstimateCostResponseFromJSONTyped(json: any, ignoreDiscriminator
         'row_count': json['row_count'],
         'filter_hash': json['filter_hash'],
         'available_credits': json['available_credits'],
+        'credits_to_hold': json['credits_to_hold'] == null ? undefined : json['credits_to_hold'],
         'sufficient': json['sufficient'],
         'effects': json['effects'] == null ? undefined : json['effects'],
         'required_scopes': json['required_scopes'] == null ? undefined : json['required_scopes'],
@@ -145,6 +152,7 @@ export function EstimateCostResponseToJSONTyped(value?: EstimateCostResponse | n
         'row_count': value['row_count'],
         'filter_hash': value['filter_hash'],
         'available_credits': value['available_credits'],
+        'credits_to_hold': value['credits_to_hold'],
         'sufficient': value['sufficient'],
         'effects': value['effects'],
         'required_scopes': value['required_scopes'],

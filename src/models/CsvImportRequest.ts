@@ -50,6 +50,12 @@ export interface CsvImportRequest {
      */
     phone_waterfall?: CsvImportRequestPhoneWaterfallEnum | null;
     /**
+     * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.
+     * @type {boolean}
+     * @memberof CsvImportRequest
+     */
+    records_only?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof CsvImportRequest
@@ -108,6 +114,7 @@ export function CsvImportRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
         'dispatch_enrichment': json['dispatch_enrichment'] == null ? undefined : json['dispatch_enrichment'],
         'enrichment_type': json['enrichment_type'] == null ? undefined : json['enrichment_type'],
         'phone_waterfall': json['phone_waterfall'] == null ? undefined : json['phone_waterfall'],
+        'records_only': json['records_only'] == null ? undefined : json['records_only'],
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
         'idempotency_key': json['idempotency_key'] == null ? undefined : json['idempotency_key'],
     };
@@ -129,6 +136,7 @@ export function CsvImportRequestToJSONTyped(value?: CsvImportRequest | null, ign
         'dispatch_enrichment': value['dispatch_enrichment'],
         'enrichment_type': value['enrichment_type'],
         'phone_waterfall': value['phone_waterfall'],
+        'records_only': value['records_only'],
         'quote_id': value['quote_id'],
         'idempotency_key': value['idempotency_key'],
     };

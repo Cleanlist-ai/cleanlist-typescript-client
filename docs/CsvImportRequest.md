@@ -11,6 +11,7 @@ Name | Type
 `dispatch_enrichment` | boolean
 `enrichment_type` | string
 `phone_waterfall` | string
+`records_only` | boolean
 `quote_id` | string
 `idempotency_key` | string
 
@@ -26,6 +27,7 @@ const example = {
   "dispatch_enrichment": null,
   "enrichment_type": null,
   "phone_waterfall": null,
+  "records_only": null,
   "quote_id": null,
   "idempotency_key": null,
 } satisfies CsvImportRequest

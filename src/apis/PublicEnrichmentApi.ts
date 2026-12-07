@@ -27,6 +27,8 @@ import type {
   EnrichPersonRequest,
   EnrichPersonResponse,
   PublicApiError,
+  ReversePhoneRequest,
+  ReversePhoneResponse,
   WorkflowStatusResponse,
 } from '../models/index';
 import {
@@ -54,6 +56,10 @@ import {
     EnrichPersonResponseToJSON,
     PublicApiErrorFromJSON,
     PublicApiErrorToJSON,
+    ReversePhoneRequestFromJSON,
+    ReversePhoneRequestToJSON,
+    ReversePhoneResponseFromJSON,
+    ReversePhoneResponseToJSON,
     WorkflowStatusResponseFromJSON,
     WorkflowStatusResponseToJSON,
 } from '../models/index';
@@ -87,6 +93,10 @@ export interface EnrichmentStatusRequest {
     includeResults?: boolean;
     resultsOffset?: number;
     resultsLimit?: number;
+}
+
+export interface ReversePhoneLookupRequest {
+    reversePhoneRequest: ReversePhoneRequest;
 }
 
 /**
@@ -444,6 +454,55 @@ export class PublicEnrichmentApi extends runtime.BaseAPI {
      */
     async enrichmentStatus(requestParameters: EnrichmentStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorkflowStatusResponse> {
         const response = await this.enrichmentStatusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal\'s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). `already_in_list` means the person was already on the list. A provider outage is a 503, never a `no_match`. The list must be editable by the caller. Requires `enrich:write`.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
+     * Find the person behind a phone number
+     */
+    async reversePhoneLookupRaw(requestParameters: ReversePhoneLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReversePhoneResponse>> {
+        if (requestParameters['reversePhoneRequest'] == null) {
+            throw new runtime.RequiredError(
+                'reversePhoneRequest',
+                'Required parameter "reversePhoneRequest" was null or undefined when calling reversePhoneLookup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v2/enrichment/reverse-phone`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ReversePhoneRequestToJSON(requestParameters['reversePhoneRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ReversePhoneResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Resolve one phone number to a person and import them into a list.  The same lookup as the portal\'s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). `already_in_list` means the person was already on the list. A provider outage is a 503, never a `no_match`. The list must be editable by the caller. Requires `enrich:write`.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
+     * Find the person behind a phone number
+     */
+    async reversePhoneLookup(requestParameters: ReversePhoneLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReversePhoneResponse> {
+        const response = await this.reversePhoneLookupRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -27,10 +27,10 @@ export interface EnrichByTaskRequest {
     task_id: string;
     /**
      * Fields to enrich. Person tasks accept Email, Phone, LinkedIn; company tasks accept Industry, Employees, Revenue, Funding, TechStack, Domain. Must match the task's entity type. For person cohorts, Email+Phone → 'full', Phone → 'phone_only', else 'partial'.
-     * @type {Array<string>}
+     * @type {Array<string | null>}
      * @memberof EnrichByTaskRequest
      */
-    data_points: Array<string>;
+    data_points: Array<string | null>;
     /**
      * 
      * @type {Array<string>}
@@ -55,6 +55,12 @@ export interface EnrichByTaskRequest {
      * @memberof EnrichByTaskRequest
      */
     phone_waterfall?: EnrichByTaskRequestPhoneWaterfallEnum | null;
+    /**
+     * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. Person tasks only.
+     * @type {boolean}
+     * @memberof EnrichByTaskRequest
+     */
+    records_only?: boolean;
 }
 
 
@@ -93,6 +99,7 @@ export function EnrichByTaskRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'lead_list_id': json['lead_list_id'] == null ? undefined : json['lead_list_id'],
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
         'phone_waterfall': json['phone_waterfall'] == null ? undefined : json['phone_waterfall'],
+        'records_only': json['records_only'] == null ? undefined : json['records_only'],
     };
 }
 
@@ -113,6 +120,7 @@ export function EnrichByTaskRequestToJSONTyped(value?: EnrichByTaskRequest | nul
         'lead_list_id': value['lead_list_id'],
         'quote_id': value['quote_id'],
         'phone_waterfall': value['phone_waterfall'],
+        'records_only': value['records_only'],
     };
 }
 

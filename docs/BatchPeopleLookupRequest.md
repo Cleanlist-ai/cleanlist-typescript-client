@@ -10,6 +10,7 @@ Name | Type
 `fields` | Array&lt;string&gt;
 `quote_id` | string
 `lead_list_id` | string
+`records_only` | boolean
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "fields": null,
   "quote_id": null,
   "lead_list_id": null,
+  "records_only": null,
 } satisfies BatchPeopleLookupRequest
 
 console.log(example)
