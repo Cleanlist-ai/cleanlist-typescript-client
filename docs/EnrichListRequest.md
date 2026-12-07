@@ -11,6 +11,7 @@ Name | Type
 `quote_id` | string
 `lead_ids` | Array&lt;string&gt;
 `phone_waterfall` | string
+`records_only` | boolean
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "quote_id": null,
   "lead_ids": null,
   "phone_waterfall": null,
+  "records_only": null,
 } satisfies EnrichListRequest
 
 console.log(example)

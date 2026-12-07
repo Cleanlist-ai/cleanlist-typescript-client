@@ -19,6 +19,7 @@ Name | Type
 `include_phone` | boolean
 `quote_id` | string
 `phone_waterfall` | string
+`records_only` | boolean
 
 ## Example
 
@@ -40,6 +41,7 @@ const example = {
   "include_phone": null,
   "quote_id": null,
   "phone_waterfall": null,
+  "records_only": null,
 } satisfies EnrichPersonRequest
 
 console.log(example)

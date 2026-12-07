@@ -11,6 +11,7 @@ All URIs are relative to *https://api.cleanlist.ai*
 | [**enrichList**](PublicEnrichmentApi.md#enrichlistoperation) | **POST** /api/v2/enrichment/bulk | Enrich a whole lead list |
 | [**enrichPerson**](PublicEnrichmentApi.md#enrichpersonoperation) | **POST** /api/v2/enrichment/person | Enrich a single person |
 | [**enrichmentStatus**](PublicEnrichmentApi.md#enrichmentstatus) | **GET** /api/v2/enrichment/status/{workflow_id} | Poll an enrichment workflow |
+| [**reversePhoneLookup**](PublicEnrichmentApi.md#reversephonelookup) | **POST** /api/v2/enrichment/reverse-phone | Find the person behind a phone number |
 
 
 
@@ -563,6 +564,86 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Request failed validation. |  -  |
+| **400** | Bad request. |  -  |
+| **401** | Authentication required or invalid. |  -  |
+| **403** | Permission denied or feature not enabled. |  -  |
+| **404** | Resource not found. |  -  |
+| **409** | Resource conflict. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+| **500** | Internal error. |  -  |
+| **502** | Upstream provider error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## reversePhoneLookup
+
+> ReversePhoneResponse reversePhoneLookup(reversePhoneRequest)
+
+Find the person behind a phone number
+
+Resolve one phone number to a person and import them into a list.  The same lookup as the portal\&#39;s Reverse Phone Lookup: 2 credits, charged only on a match (a miss is free). &#x60;already_in_list&#x60; means the person was already on the list. A provider outage is a 503, never a &#x60;no_match&#x60;. The list must be editable by the caller. Requires &#x60;enrich:write&#x60;.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** &#x60;enrich:write&#x60;
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PublicEnrichmentApi,
+} from '@cleanlist-ai/sdk';
+import type { ReversePhoneLookupRequest } from '@cleanlist-ai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @cleanlist-ai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: HTTPBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new PublicEnrichmentApi(config);
+
+  const body = {
+    // ReversePhoneRequest
+    reversePhoneRequest: ...,
+  } satisfies ReversePhoneLookupRequest;
+
+  try {
+    const data = await api.reversePhoneLookup(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **reversePhoneRequest** | [ReversePhoneRequest](ReversePhoneRequest.md) |  | |
+
+### Return type
+
+[**ReversePhoneResponse**](ReversePhoneResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 

@@ -27,6 +27,7 @@ Name | Type
 `task_id` | string
 `data_points` | Array&lt;string&gt;
 `fields` | Array&lt;string&gt;
+`records_only` | boolean
 `entity_ids` | Array&lt;string&gt;
 `agent_id` | string
 `playbook_id` | string
@@ -60,6 +61,7 @@ const example = {
   "task_id": null,
   "data_points": null,
   "fields": null,
+  "records_only": null,
   "entity_ids": null,
   "agent_id": null,
   "playbook_id": null,

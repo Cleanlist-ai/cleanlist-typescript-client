@@ -146,6 +146,12 @@ export interface EstimateCostRequest {
      */
     fields?: Array<string> | null;
     /**
+     * Person enrichments only (`enrich_person`, `enrich_list`, `add_person_enrichments`, `batch_people_lookup`, `bulk_import_csv`): price a run that uses monthly records and never credits. Costs and holds 0, and the quote only starts a run sent with `records_only: true`.
+     * @type {boolean}
+     * @memberof EstimateCostRequest
+     */
+    records_only?: boolean;
+    /**
      * 
      * @type {Array<string>}
      * @memberof EstimateCostRequest
@@ -221,6 +227,7 @@ export function EstimateCostRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'task_id': json['task_id'] == null ? undefined : json['task_id'],
         'data_points': json['data_points'] == null ? undefined : json['data_points'],
         'fields': json['fields'] == null ? undefined : json['fields'],
+        'records_only': json['records_only'] == null ? undefined : json['records_only'],
         'entity_ids': json['entity_ids'] == null ? undefined : json['entity_ids'],
         'agent_id': json['agent_id'] == null ? undefined : json['agent_id'],
         'playbook_id': json['playbook_id'] == null ? undefined : json['playbook_id'],
@@ -260,6 +267,7 @@ export function EstimateCostRequestToJSONTyped(value?: EstimateCostRequest | nul
         'task_id': value['task_id'],
         'data_points': value['data_points'],
         'fields': value['fields'],
+        'records_only': value['records_only'],
         'entity_ids': value['entity_ids'],
         'agent_id': value['agent_id'],
         'playbook_id': value['playbook_id'],

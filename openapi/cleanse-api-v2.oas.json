@@ -3256,6 +3256,143 @@
         ]
       }
     },
+    "/api/v2/enrichment/reverse-phone": {
+      "post": {
+        "tags": [
+          "Public Enrichment"
+        ],
+        "summary": "Find the person behind a phone number",
+        "description": "Resolve one phone number to a person and import them into a list.\n\nThe same lookup as the portal's Reverse Phone Lookup: 2 credits, charged\nonly on a match (a miss is free). `already_in_list` means the person was\nalready on the list. A provider outage is a 503, never a `no_match`. The\nlist must be editable by the caller. Requires `enrich:write`.\n\n**📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment\n\n**Required scope:** `enrich:write`",
+        "operationId": "reverse_phone_lookup_api_v2_enrichment_reverse_phone_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReversePhoneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReversePhoneResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied or feature not enabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Resource conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. Wait the seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream provider error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": [
+              "enrich:write"
+            ]
+          }
+        ]
+      }
+    },
     "/api/v2/enrichment/company": {
       "post": {
         "tags": [
@@ -12689,6 +12826,15 @@
             ],
             "title": "Lead List Id",
             "description": "List the people are saved to. Default: your MCP Results list."
+          },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. `fields` must include `email` or `phone`.",
+            "default": false,
+            "examples": [
+              true
+            ]
           }
         },
         "additionalProperties": false,
@@ -12868,6 +13014,36 @@
               }
             ],
             "description": "The enriched lead in the destination list, or null when no lead was saved for this contact."
+          },
+          "input": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input",
+            "description": "Batch lookups: the row as sent (`row` is its index in the request), so the result can be matched back to its source."
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "found",
+                  "not_found",
+                  "not_identified"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome",
+            "description": "Batch lookups, once the contact finished: `found` when a requested email or phone is on the lead, `not_found` when the person was identified but none was found, `not_identified` when no person could be matched to the input. A sent email is not counted as found."
           }
         },
         "additionalProperties": false,
@@ -14766,6 +14942,52 @@
             "examples": [
               4820
             ]
+          },
+          "monthly_credits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Credits",
+            "description": "Credits the next monthly refill grants. Set on an AppSumo deal; null otherwise.",
+            "examples": [
+              5000
+            ]
+          },
+          "next_refill_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Refill At",
+            "description": "When the monthly credits next refill (UTC). AppSumo deals refill every 30 days, not on a calendar month. Null when the workspace is not on an AppSumo deal.",
+            "examples": [
+              "2026-12-28T08:00:00Z"
+            ]
+          },
+          "credits_expiring_at_refill": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits Expiring At Refill",
+            "description": "How much of `credits` is this month's allowance, which does not carry over: it is replaced at `next_refill_at`. Purchased and one-time credits carry over. Null when `next_refill_at` is null.",
+            "examples": [
+              1512
+            ]
           }
         },
         "additionalProperties": false,
@@ -14775,10 +14997,13 @@
           "credits"
         ],
         "title": "CreditsBalanceResponse",
-        "description": "Minimal balance shape. The MCP `check_credits` description tells\nthe agent to direct the user to billing for plan/renewal info, so\nwe deliberately don't ship plan_slug / renew_at here even though\ncallers might want them — keep the contract tight.",
+        "description": "The balance, and on an AppSumo deal when its monthly credits next\nrefill and how many of the balance expire then, so an agent can plan\nspend around the refill.",
         "example": {
-          "agent_instructions": "You have 4,820 credits remaining. Enrichment costs 1-11 credits per lead depending on scope.",
+          "agent_instructions": "Balance: 4820 credits. You're good. Next refill: 5000 credits on 2026-12-28 at 08:00 UTC. Unspent monthly credits (1512 now) expire then; purchased and one-time credits carry over.",
           "credits": 4820,
+          "credits_expiring_at_refill": 1512,
+          "monthly_credits": 5000,
+          "next_refill_at": "2026-12-28T08:00:00Z",
           "organization_id": "org_2abcRevenueLabs",
           "task_id": "task_9f2c1a",
           "timestamp_ms": 1751404800000
@@ -14932,6 +15157,15 @@
             "description": "`gb` runs the UK phone waterfall on `phone_only` and `full` lookups: only a UK mobile ends the search. UK landlines are dropped. If no UK mobile is found, numbers from other countries are returned instead.",
             "examples": [
               "gb"
+            ]
+          },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.",
+            "default": false,
+            "examples": [
+              true
             ]
           },
           "quote_id": {
@@ -15794,6 +16028,15 @@
             "examples": [
               "gb"
             ]
+          },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. Person tasks only.",
+            "default": false,
+            "examples": [
+              true
+            ]
           }
         },
         "additionalProperties": false,
@@ -16257,6 +16500,15 @@
             "examples": [
               "gb"
             ]
+          },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.",
+            "default": false,
+            "examples": [
+              true
+            ]
           }
         },
         "additionalProperties": false,
@@ -16606,6 +16858,15 @@
             "description": "`gb` runs the UK phone waterfall on `phone_only` and `full` lookups: only a UK mobile ends the search. UK landlines are dropped. If no UK mobile is found, numbers from other countries are returned instead.",
             "examples": [
               "gb"
+            ]
+          },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.",
+            "default": false,
+            "examples": [
+              true
             ]
           }
         },
@@ -17034,6 +17295,15 @@
               ]
             ]
           },
+          "records_only": {
+            "type": "boolean",
+            "title": "Records Only",
+            "description": "Person enrichments only (`enrich_person`, `enrich_list`, `add_person_enrichments`, `batch_people_lookup`, `bulk_import_csv`): price a run that uses monthly records and never credits. Costs and holds 0, and the quote only starts a run sent with `records_only: true`.",
+            "default": false,
+            "examples": [
+              true
+            ]
+          },
           "entity_ids": {
             "anyOf": [
               {
@@ -17182,10 +17452,25 @@
               4820
             ]
           },
+          "credits_to_hold": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits To Hold",
+            "description": "The credits the run will hold when it starts. Person enrichment on a workspace whose Premium sources are off (or whose monthly cap is used) holds 0: it uses Cleanlist data only and spends no credits. Otherwise `estimated_cost`; unused credits come back when the run ends.",
+            "examples": [
+              275
+            ]
+          },
           "sufficient": {
             "type": "boolean",
             "title": "Sufficient",
-            "description": "True when `available_credits >= estimated_cost`. False signals the org must top up at billing before the operation can run.",
+            "description": "True when `available_credits >= credits_to_hold`. False signals the org must top up at billing before the operation can run.",
             "examples": [
               true
             ]
@@ -21424,7 +21709,23 @@
               }
             ],
             "title": "Credits Charged",
-            "description": "Credits this page cost: 0 unless the org has a per-row search price."
+            "description": "Credits this page cost: the org's per-row search price if it has one, plus the credits a page past the records allowance costs."
+          },
+          "search_meter": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search Meter",
+            "description": "Records-meter windows (5h, week, month): used, limit, resets_at. Past any limit, each search page costs credits. Absent when the org has no records meter."
           },
           "truncation_warning": {
             "anyOf": [
@@ -22525,6 +22826,62 @@
           "logs"
         ],
         "title": "RequestLogsResponse"
+      },
+      "ReversePhoneRequest": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "title": "Phone",
+            "description": "The phone number. One without a country code reads as US."
+          },
+          "lead_list_id": {
+            "type": "string",
+            "title": "Lead List Id",
+            "description": "The list the matched lead lands in."
+          }
+        },
+        "type": "object",
+        "required": [
+          "phone",
+          "lead_list_id"
+        ],
+        "title": "ReversePhoneRequest"
+      },
+      "ReversePhoneResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "imported | no_match | already_in_list"
+          },
+          "lead_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Id"
+          },
+          "linkedin_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linkedin Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ReversePhoneResponse"
       },
       "RunDetailDto": {
         "properties": {
@@ -25478,6 +25835,28 @@
             ],
             "title": "Results Next Offset",
             "description": "Pass as `results_offset` for the next page; null at the end."
+          },
+          "outcomes": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "integer"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcomes",
+            "description": "Batch lookups: how many of this page's `results` were found, not_found and not_identified. `completed` counts contacts processed, not contacts found; report these instead.",
+            "examples": [
+              {
+                "found": 1,
+                "not_found": 4,
+                "not_identified": 5
+              }
+            ]
           },
           "credits_charged": {
             "anyOf": [

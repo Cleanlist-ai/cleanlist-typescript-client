@@ -7,7 +7,7 @@ Companies using the named technologies, and what they cost.
 
 Name | Type
 ------------ | -------------
-`companies` | Array&lt;object&gt;
+`companies` | Array&lt;object | null&gt;
 `count` | number
 `more` | boolean
 `credits_charged` | number

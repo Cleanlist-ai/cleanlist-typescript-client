@@ -7,11 +7,12 @@
 Name | Type
 ------------ | -------------
 `task_id` | string
-`data_points` | Array&lt;string&gt;
+`data_points` | Array&lt;string | null&gt;
 `entity_ids` | Array&lt;string&gt;
 `lead_list_id` | string
 `quote_id` | string
 `phone_waterfall` | string
+`records_only` | boolean
 
 ## Example
 
@@ -26,6 +27,7 @@ const example = {
   "lead_list_id": null,
   "quote_id": null,
   "phone_waterfall": null,
+  "records_only": null,
 } satisfies EnrichByTaskRequest
 
 console.log(example)

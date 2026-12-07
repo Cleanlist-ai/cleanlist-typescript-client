@@ -54,7 +54,31 @@ export interface BulkContactResult {
      * @memberof BulkContactResult
      */
     lead?: LeadRow | null;
+    /**
+     * 
+     * @type {object}
+     * @memberof BulkContactResult
+     */
+    input?: object | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BulkContactResult
+     */
+    outcome?: BulkContactResultOutcomeEnum | null;
 }
+
+
+/**
+ * @export
+ */
+export const BulkContactResultOutcomeEnum = {
+    found: 'found',
+    not_found: 'not_found',
+    not_identified: 'not_identified'
+} as const;
+export type BulkContactResultOutcomeEnum = typeof BulkContactResultOutcomeEnum[keyof typeof BulkContactResultOutcomeEnum];
+
 
 /**
  * Check if a given object implements the BulkContactResult interface.
@@ -79,6 +103,8 @@ export function BulkContactResultFromJSONTyped(json: any, ignoreDiscriminator: b
         'status': json['status'],
         'failure_class': json['failure_class'] == null ? undefined : json['failure_class'],
         'lead': json['lead'] == null ? undefined : LeadRowFromJSON(json['lead']),
+        'input': json['input'] == null ? undefined : json['input'],
+        'outcome': json['outcome'] == null ? undefined : json['outcome'],
     };
 }
 
@@ -97,6 +123,8 @@ export function BulkContactResultToJSONTyped(value?: BulkContactResult | null, i
         'status': value['status'],
         'failure_class': value['failure_class'],
         'lead': LeadRowToJSON(value['lead']),
+        'input': value['input'],
+        'outcome': value['outcome'],
     };
 }
 

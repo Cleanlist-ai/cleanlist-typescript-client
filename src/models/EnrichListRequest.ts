@@ -49,6 +49,12 @@ export interface EnrichListRequest {
      * @memberof EnrichListRequest
      */
     phone_waterfall?: EnrichListRequestPhoneWaterfallEnum | null;
+    /**
+     * Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.
+     * @type {boolean}
+     * @memberof EnrichListRequest
+     */
+    records_only?: boolean;
 }
 
 
@@ -96,6 +102,7 @@ export function EnrichListRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'quote_id': json['quote_id'],
         'lead_ids': json['lead_ids'] == null ? undefined : json['lead_ids'],
         'phone_waterfall': json['phone_waterfall'] == null ? undefined : json['phone_waterfall'],
+        'records_only': json['records_only'] == null ? undefined : json['records_only'],
     };
 }
 
@@ -115,6 +122,7 @@ export function EnrichListRequestToJSONTyped(value?: EnrichListRequest | null, i
         'quote_id': value['quote_id'],
         'lead_ids': value['lead_ids'],
         'phone_waterfall': value['phone_waterfall'],
+        'records_only': value['records_only'],
     };
 }
 
