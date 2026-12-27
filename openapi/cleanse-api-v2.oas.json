@@ -21176,6 +21176,12 @@
             "description": "Only people who changed jobs recently.",
             "default": false
           },
+          "hideFakeProfiles": {
+            "type": "boolean",
+            "title": "Hidefakeprofiles",
+            "description": "Leave out profiles judged probably or clearly fabricated; profiles with no verdict stay.",
+            "default": false
+          },
           "currentCompanyLinkedInUrls": {
             "items": {
               "type": "string"

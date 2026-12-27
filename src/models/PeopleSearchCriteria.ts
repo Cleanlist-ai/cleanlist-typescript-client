@@ -251,6 +251,12 @@ export interface PeopleSearchCriteria {
      */
     recentlyChangedJobs?: boolean;
     /**
+     * Leave out profiles judged probably or clearly fabricated; profiles with no verdict stay.
+     * @type {boolean}
+     * @memberof PeopleSearchCriteria
+     */
+    hideFakeProfiles?: boolean;
+    /**
      * Current employer LinkedIn company URLs; ORed with domains and names.
      * @type {Array<string>}
      * @memberof PeopleSearchCriteria
@@ -559,6 +565,7 @@ export function PeopleSearchCriteriaFromJSONTyped(json: any, ignoreDiscriminator
         'pastTitles': json['pastTitles'] == null ? undefined : json['pastTitles'],
         'yearsAtCompany': json['yearsAtCompany'] == null ? undefined : json['yearsAtCompany'],
         'recentlyChangedJobs': json['recentlyChangedJobs'] == null ? undefined : json['recentlyChangedJobs'],
+        'hideFakeProfiles': json['hideFakeProfiles'] == null ? undefined : json['hideFakeProfiles'],
         'currentCompanyLinkedInUrls': json['currentCompanyLinkedInUrls'] == null ? undefined : json['currentCompanyLinkedInUrls'],
         'currentCompanyDomains': json['currentCompanyDomains'] == null ? undefined : json['currentCompanyDomains'],
         'currentCompanyNames': json['currentCompanyNames'] == null ? undefined : json['currentCompanyNames'],
@@ -646,6 +653,7 @@ export function PeopleSearchCriteriaToJSONTyped(value?: PeopleSearchCriteria | n
         'pastTitles': value['pastTitles'],
         'yearsAtCompany': value['yearsAtCompany'],
         'recentlyChangedJobs': value['recentlyChangedJobs'],
+        'hideFakeProfiles': value['hideFakeProfiles'],
         'currentCompanyLinkedInUrls': value['currentCompanyLinkedInUrls'],
         'currentCompanyDomains': value['currentCompanyDomains'],
         'currentCompanyNames': value['currentCompanyNames'],

@@ -43,6 +43,7 @@ Name | Type
 `pastTitles` | Array&lt;string&gt;
 `yearsAtCompany` | string
 `recentlyChangedJobs` | boolean
+`hideFakeProfiles` | boolean
 `currentCompanyLinkedInUrls` | Array&lt;string&gt;
 `currentCompanyDomains` | Array&lt;string&gt;
 `currentCompanyNames` | Array&lt;string&gt;
@@ -124,6 +125,7 @@ const example = {
   "pastTitles": null,
   "yearsAtCompany": null,
   "recentlyChangedJobs": null,
+  "hideFakeProfiles": null,
   "currentCompanyLinkedInUrls": null,
   "currentCompanyDomains": null,
   "currentCompanyNames": null,
