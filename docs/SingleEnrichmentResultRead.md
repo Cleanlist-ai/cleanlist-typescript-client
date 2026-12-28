@@ -23,6 +23,7 @@ Name | Type
 `provider` | string
 `failure_kind` | string
 `error` | string
+`crm` | [CrmSyncRead](CrmSyncRead.md)
 
 ## Example
 
@@ -47,6 +48,7 @@ const example = {
   "provider": null,
   "failure_kind": null,
   "error": null,
+  "crm": null,
 } satisfies SingleEnrichmentResultRead
 
 console.log(example)

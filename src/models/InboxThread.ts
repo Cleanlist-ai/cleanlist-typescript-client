@@ -44,6 +44,12 @@ export interface InboxThread {
      */
     email: string;
     /**
+     * How it is answered: email or linkedin.
+     * @type {string}
+     * @memberof InboxThread
+     */
+    channel: string;
+    /**
      * The lead's company.
      * @type {string}
      * @memberof InboxThread
@@ -137,6 +143,7 @@ export function instanceOfInboxThread(value: object): value is InboxThread {
     if (!('sequence_id' in value) || value['sequence_id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
+    if (!('channel' in value) || value['channel'] === undefined) return false;
     if (!('company' in value) || value['company'] === undefined) return false;
     if (!('subject' in value) || value['subject'] === undefined) return false;
     if (!('text' in value) || value['text'] === undefined) return false;
@@ -168,6 +175,7 @@ export function InboxThreadFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'sequence_id': json['sequence_id'],
         'name': json['name'],
         'email': json['email'],
+        'channel': json['channel'],
         'company': json['company'],
         'subject': json['subject'],
         'text': json['text'],
@@ -200,6 +208,7 @@ export function InboxThreadToJSONTyped(value?: InboxThread | null, ignoreDiscrim
         'sequence_id': value['sequence_id'],
         'name': value['name'],
         'email': value['email'],
+        'channel': value['channel'],
         'company': value['company'],
         'subject': value['subject'],
         'text': value['text'],

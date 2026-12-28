@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface BatchPeopleLookupRequest {
     /**
-     * Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match).
+     * Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match). `crm_record_id`: This person's HubSpot contact id, or Salesforce contact or lead id, when you already have one. The CRM sync then updates that record instead of looking for the person or adding a new one. Ids from other CRMs aren't taken.
      * @type {Array<any>}
      * @memberof BatchPeopleLookupRequest
      */

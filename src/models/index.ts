@@ -42,6 +42,8 @@ export * from './CreatedWebhook';
 export * from './CreditsBalanceResponse';
 export * from './CrmFilterClause';
 export * from './CrmFilterSections';
+export * from './CrmPossibleMatch';
+export * from './CrmSyncRead';
 export * from './CsvImportRequest';
 export * from './CsvImportResponse';
 export * from './CurrentRoleEvidence';

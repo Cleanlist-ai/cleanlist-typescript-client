@@ -12787,7 +12787,7 @@
             "maxItems": 1000,
             "minItems": 1,
             "title": "Items",
-            "description": "Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match)."
+            "description": "Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match). `crm_record_id`: This person's HubSpot contact id, or Salesforce contact or lead id, when you already have one. The CRM sync then updates that record instead of looking for the person or adding a new one. Ids from other CRMs aren't taken."
           },
           "fields": {
             "items": {
@@ -13044,6 +13044,17 @@
             ],
             "title": "Outcome",
             "description": "Batch lookups, once the contact finished: `found` when a requested email or phone is on the lead, `not_found` when the person was identified but none was found, `not_identified` when no person could be matched to the input. A sent email is not counted as found."
+          },
+          "crm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrmSyncRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the CRM sync did with this person, once the run finished: which record they are on, or that they are held because they may be in the CRM already. Null when nothing was synced, or when the credential lacks `crm:read`."
           }
         },
         "additionalProperties": false,
@@ -15066,6 +15077,161 @@
         "title": "CrmFilterSections",
         "description": "``CrmFilterSections``: clauses grouped by the CRM they resolve against."
       },
+      "CrmPossibleMatch": {
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "title": "Record Id",
+            "description": "Id of the record in the CRM."
+          },
+          "object_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Object Type",
+            "description": "`contact` or `lead`."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Name on the record."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Job title on the record."
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company",
+            "description": "Company on the record."
+          },
+          "record_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Url",
+            "description": "Link to the record."
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why",
+            "description": "Why it is unsure. `other_name`: the email or id leads to a record with a different name. Otherwise the name matches and the company couldn't be confirmed."
+          }
+        },
+        "type": "object",
+        "required": [
+          "record_id"
+        ],
+        "title": "CrmPossibleMatch",
+        "description": "A CRM record that may be this person."
+      },
+      "CrmSyncRead": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "`hubspot`, `salesforce`, ..."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "updated",
+              "created",
+              "held",
+              "skipped",
+              "failed"
+            ],
+            "title": "Outcome",
+            "description": "`updated`: their record was found. `created`: a new record was added. `held`: nothing was written, they may be in the CRM already; answer with POST /migrate/crm/match. `skipped` / `failed`: see `reason`."
+          },
+          "record_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record Id",
+            "description": "Their record in the CRM."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why nothing was written."
+          },
+          "possible_matches": {
+            "items": {
+              "$ref": "#/components/schemas/CrmPossibleMatch"
+            },
+            "type": "array",
+            "title": "Possible Matches",
+            "description": "On `held`: the records to choose from."
+          },
+          "synced_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Synced At",
+            "description": "When this sync ran."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "outcome",
+          "synced_at"
+        ],
+        "title": "CrmSyncRead",
+        "description": "What the latest CRM sync did with this person."
+      },
       "CsvImportRequest": {
         "properties": {
           "csv_content_base64": {
@@ -16795,6 +16961,22 @@
             "description": "CluGTM person UUID of a saved lead/prospect. A strong identifier that satisfies the requirement on its own. Not a provider search id: pass linkedin_url or name + company for people found by search.",
             "examples": [
               "5c8e2f0a-4b1d-4e7a-9c3f-2a6b8d1e0f47"
+            ]
+          },
+          "crm_record_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crm Record Id",
+            "description": "This person's HubSpot contact id, or Salesforce contact or lead id, when you already have one. The CRM sync then updates that record instead of looking for the person or adding a new one. Ids from other CRMs aren't taken.",
+            "examples": [
+              "630059933428"
             ]
           },
           "enrichment_type": {
@@ -18840,6 +19022,11 @@
             "title": "Email",
             "description": "The lead's email."
           },
+          "channel": {
+            "type": "string",
+            "title": "Channel",
+            "description": "How it is answered: email or linkedin."
+          },
           "company": {
             "type": "string",
             "title": "Company",
@@ -18985,6 +19172,7 @@
           "sequence_id",
           "name",
           "email",
+          "channel",
           "company",
           "subject",
           "text",
@@ -24434,6 +24622,17 @@
             "examples": [
               null
             ]
+          },
+          "crm": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CrmSyncRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the CRM sync did with this person, once the run finished: which record they are on, or that they are held because they may be in the CRM already. Null when nothing was synced, or when the credential lacks `crm:read`."
           }
         },
         "additionalProperties": false,
