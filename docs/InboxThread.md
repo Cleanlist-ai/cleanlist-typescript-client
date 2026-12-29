@@ -11,6 +11,7 @@ Name | Type
 `sequence_id` | string
 `name` | string
 `email` | string
+`channel` | string
 `company` | string
 `subject` | string
 `text` | string
@@ -37,6 +38,7 @@ const example = {
   "sequence_id": null,
   "name": null,
   "email": null,
+  "channel": null,
   "company": null,
   "subject": null,
   "text": null,

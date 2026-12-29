@@ -20,6 +20,13 @@ import {
     LeadRowToJSON,
     LeadRowToJSONTyped,
 } from './LeadRow';
+import type { CrmSyncRead } from './CrmSyncRead';
+import {
+    CrmSyncReadFromJSON,
+    CrmSyncReadFromJSONTyped,
+    CrmSyncReadToJSON,
+    CrmSyncReadToJSONTyped,
+} from './CrmSyncRead';
 
 /**
  * One contact of a bulk run, returned when polling with
@@ -66,6 +73,12 @@ export interface BulkContactResult {
      * @memberof BulkContactResult
      */
     outcome?: BulkContactResultOutcomeEnum | null;
+    /**
+     * 
+     * @type {CrmSyncRead}
+     * @memberof BulkContactResult
+     */
+    crm?: CrmSyncRead | null;
 }
 
 
@@ -105,6 +118,7 @@ export function BulkContactResultFromJSONTyped(json: any, ignoreDiscriminator: b
         'lead': json['lead'] == null ? undefined : LeadRowFromJSON(json['lead']),
         'input': json['input'] == null ? undefined : json['input'],
         'outcome': json['outcome'] == null ? undefined : json['outcome'],
+        'crm': json['crm'] == null ? undefined : CrmSyncReadFromJSON(json['crm']),
     };
 }
 
@@ -125,6 +139,7 @@ export function BulkContactResultToJSONTyped(value?: BulkContactResult | null, i
         'lead': LeadRowToJSON(value['lead']),
         'input': value['input'],
         'outcome': value['outcome'],
+        'crm': CrmSyncReadToJSON(value['crm']),
     };
 }
 

@@ -15,6 +15,7 @@ Name | Type
 `company_name` | string
 `domain` | string
 `person_id` | string
+`crm_record_id` | string
 `enrichment_type` | string
 `include_phone` | boolean
 `quote_id` | string
@@ -37,6 +38,7 @@ const example = {
   "company_name": null,
   "domain": null,
   "person_id": null,
+  "crm_record_id": null,
   "enrichment_type": null,
   "include_phone": null,
   "quote_id": null,

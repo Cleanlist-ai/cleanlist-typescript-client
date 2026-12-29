@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CrmSyncRead } from './CrmSyncRead';
+import {
+    CrmSyncReadFromJSON,
+    CrmSyncReadFromJSONTyped,
+    CrmSyncReadToJSON,
+    CrmSyncReadToJSONTyped,
+} from './CrmSyncRead';
+
 /**
  * Inline enriched-lead payload for single-workflow polls.
  * 
@@ -128,6 +136,12 @@ export interface SingleEnrichmentResultRead {
      * @memberof SingleEnrichmentResultRead
      */
     error?: string | null;
+    /**
+     * 
+     * @type {CrmSyncRead}
+     * @memberof SingleEnrichmentResultRead
+     */
+    crm?: CrmSyncRead | null;
 }
 
 
@@ -177,6 +191,7 @@ export function SingleEnrichmentResultReadFromJSONTyped(json: any, ignoreDiscrim
         'provider': json['provider'] == null ? undefined : json['provider'],
         'failure_kind': json['failure_kind'] == null ? undefined : json['failure_kind'],
         'error': json['error'] == null ? undefined : json['error'],
+        'crm': json['crm'] == null ? undefined : CrmSyncReadFromJSON(json['crm']),
     };
 }
 
@@ -207,6 +222,7 @@ export function SingleEnrichmentResultReadToJSONTyped(value?: SingleEnrichmentRe
         'provider': value['provider'],
         'failure_kind': value['failure_kind'],
         'error': value['error'],
+        'crm': CrmSyncReadToJSON(value['crm']),
     };
 }
 

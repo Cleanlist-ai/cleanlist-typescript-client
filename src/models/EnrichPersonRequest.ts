@@ -78,6 +78,12 @@ export interface EnrichPersonRequest {
      * @type {string}
      * @memberof EnrichPersonRequest
      */
+    crm_record_id?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrichPersonRequest
+     */
     enrichment_type?: EnrichPersonRequestEnrichmentTypeEnum | null;
     /**
      * Legacy scope toggle, kept for back-compat. false → 'partial', true → 'phone_only'. Ignored when enrichment_type is set.
@@ -153,6 +159,7 @@ export function EnrichPersonRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'company_name': json['company_name'] == null ? undefined : json['company_name'],
         'domain': json['domain'] == null ? undefined : json['domain'],
         'person_id': json['person_id'] == null ? undefined : json['person_id'],
+        'crm_record_id': json['crm_record_id'] == null ? undefined : json['crm_record_id'],
         'enrichment_type': json['enrichment_type'] == null ? undefined : json['enrichment_type'],
         'include_phone': json['include_phone'] == null ? undefined : json['include_phone'],
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
@@ -181,6 +188,7 @@ export function EnrichPersonRequestToJSONTyped(value?: EnrichPersonRequest | nul
         'company_name': value['company_name'],
         'domain': value['domain'],
         'person_id': value['person_id'],
+        'crm_record_id': value['crm_record_id'],
         'enrichment_type': value['enrichment_type'],
         'include_phone': value['include_phone'],
         'quote_id': value['quote_id'],

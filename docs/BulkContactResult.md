@@ -13,6 +13,7 @@ Name | Type
 `lead` | [LeadRow](LeadRow.md)
 `input` | object
 `outcome` | string
+`crm` | [CrmSyncRead](CrmSyncRead.md)
 
 ## Example
 
@@ -27,6 +28,7 @@ const example = {
   "lead": null,
   "input": null,
   "outcome": null,
+  "crm": null,
 } satisfies BulkContactResult
 
 console.log(example)

@@ -66,6 +66,12 @@ export interface Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
      */
     email: string;
     /**
+     * How it is answered: email or linkedin.
+     * @type {string}
+     * @memberof Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
+     */
+    channel: string;
+    /**
      * The lead's company.
      * @type {string}
      * @memberof Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
@@ -187,6 +193,7 @@ export function instanceOfResponse200ReplyInInboxThreadApiV2InboxThreadsThreadId
     if (!('sequence_id' in value) || value['sequence_id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
+    if (!('channel' in value) || value['channel'] === undefined) return false;
     if (!('company' in value) || value['company'] === undefined) return false;
     if (!('subject' in value) || value['subject'] === undefined) return false;
     if (!('text' in value) || value['text'] === undefined) return false;
@@ -221,6 +228,7 @@ export function Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostF
         'sequence_id': json['sequence_id'],
         'name': json['name'],
         'email': json['email'],
+        'channel': json['channel'],
         'company': json['company'],
         'subject': json['subject'],
         'text': json['text'],
@@ -256,6 +264,7 @@ export function Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPostT
         'sequence_id': value['sequence_id'],
         'name': value['name'],
         'email': value['email'],
+        'channel': value['channel'],
         'company': value['company'],
         'subject': value['subject'],
         'text': value['text'],
