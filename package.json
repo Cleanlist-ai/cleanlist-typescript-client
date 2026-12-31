@@ -4,13 +4,13 @@
   "description": "Official TypeScript/JavaScript SDK for the Cleanlist API (v2) — B2B lead discovery, waterfall enrichment, lead lists, smart agents, and export.",
   "license": "MIT",
   "author": "Cleanlist <sal@cleanlist.ai>",
-  "homepage": "https://github.com/Cleanlist-ai/cleanlist-typescript-client#readme",
+  "homepage": "https://github.com/CluGTM/cleanlist-typescript-client#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Cleanlist-ai/cleanlist-typescript-client.git"
+    "url": "git+https://github.com/CluGTM/cleanlist-typescript-client.git"
   },
   "bugs": {
-    "url": "https://github.com/Cleanlist-ai/cleanlist-typescript-client/issues"
+    "url": "https://github.com/CluGTM/cleanlist-typescript-client/issues"
   },
   "keywords": [
     "cleanlist",

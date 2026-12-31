@@ -15,7 +15,7 @@
 #
 # npm auth is Trusted Publishing, so there is no token. One-time setup on
 # npmjs.com: @cleanlist-ai/sdk -> Settings -> Trusted Publisher -> GitHub
-# Actions, organization Cleanlist-ai, repo cleanlist-typescript-client,
+# Actions, organization CluGTM, repo cleanlist-typescript-client,
 # workflow release.yml.
 name: Release
 
