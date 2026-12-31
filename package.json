@@ -28,9 +28,14 @@
   "module": "./dist/esm/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/index.js"
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     }
   },
   "sideEffects": false,
@@ -42,7 +47,7 @@
   },
   "scripts": {
     "generate": "bash scripts/generate.sh",
-    "build": "tsc && tsc -p tsconfig.esm.json",
+    "build": "tsc && tsc -p tsconfig.esm.json && node scripts/finish-esm.mjs",
     "clean": "rm -rf dist",
     "prepare": "npm run clean && npm run build",
     "prepublishOnly": "npm run build",
