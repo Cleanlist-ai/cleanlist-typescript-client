@@ -122,7 +122,7 @@ console.log('workflow:', job.workflow_id, '| reserved:', job.credits_reserved);
 | Option        | Default                    | Description                                                       |
 | ------------- | -------------------------- | ---------------------------------------------------------------- |
 | `accessToken` | `$CLEANLIST_API_KEY`       | Your API key. Sent as `Authorization: Bearer …`.                 |
-| `basePath`    | `https://api.cleanlist.ai` | API base URL. Use `http://localhost:8000` for local dev.         |
+| `basePath`    | `https://api.clugtm.com` | API base URL. Use `http://localhost:8000` for local dev.         |
 | `fetchApi`    | platform `fetch`           | Custom fetch (e.g. `node-fetch`/`undici` on Node < 18, or a mock). |
 | `maxAttempts` | `3`                        | Tries per request, the first included. `1` turns retries off.    |
 
@@ -447,7 +447,7 @@ The `Cleanlist` facade is optional sugar. Wire the generated pieces yourself if 
 import { Configuration, PublicWorkspaceApi } from '@cleanlist-ai/sdk';
 
 const config = new Configuration({
-  basePath: 'https://api.cleanlist.ai',
+  basePath: 'https://api.clugtm.com',
   accessToken: 'clapi_live_...',
 });
 const workspace = new PublicWorkspaceApi(config);
@@ -469,7 +469,7 @@ The generator needs a Java runtime (11 or later) on `PATH`.
 
 ## Support
 
-- Interactive API docs (OpenAPI): <https://api.cleanlist.ai/docs>
+- Interactive API docs (OpenAPI): <https://api.clugtm.com/docs>
 - Docs & guides: <https://docs.cleanlist.ai>
 - Dashboard: <https://app.cleanlist.ai>
 - Email: [sal@cleanlist.ai](mailto:sal@cleanlist.ai)

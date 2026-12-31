@@ -13,7 +13,7 @@
  */
 
 
-export const BASE_PATH = "https://api.cleanlist.ai".replace(/\/+$/, "");
+export const BASE_PATH = "https://api.clugtm.com".replace(/\/+$/, "");
 
 export interface ConfigurationParameters {
     basePath?: string; // override base path
