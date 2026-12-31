@@ -1,6 +1,6 @@
 # PublicFoldersApi
 
-All URIs are relative to *https://api.cleanlist.ai*
+All URIs are relative to *https://api.clugtm.com*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|

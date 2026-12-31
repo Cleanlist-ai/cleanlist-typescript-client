@@ -38,7 +38,7 @@ import {
 } from './apis/index';
 
 /** Production API base URL. */
-export const DEFAULT_BASE_PATH = 'https://api.cleanlist.ai';
+export const DEFAULT_BASE_PATH = 'https://api.clugtm.com';
 
 export interface CleanlistOptions {
     /** Your Cleanlist API key (sent as `Authorization: Bearer <key>`). Falls back to `process.env.CLEANLIST_API_KEY`. */

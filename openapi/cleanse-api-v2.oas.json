@@ -16805,7 +16805,7 @@
             "title": "Poll Url",
             "description": "Fully-qualified URL to poll for aggregate progress and billing.",
             "examples": [
-              "https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a"
+              "https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a"
             ]
           }
         },
@@ -16824,7 +16824,7 @@
           "agent_instructions": "Bulk enrichment started for 120 leads. Poll poll_url until status is 'completed'; final charge may be lower than credits_reserved (pay-for-results).",
           "credits_reserved": 1320,
           "estimated_cost": 1320,
-          "poll_url": "https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a",
+          "poll_url": "https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a",
           "status": "pending",
           "task_id": "task_9f2c1a",
           "timestamp_ms": 1751404800000,
@@ -17166,7 +17166,7 @@
             "title": "Poll Url",
             "description": "Fully-qualified URL to poll for workflow status and results.",
             "examples": [
-              "https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a"
+              "https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a"
             ]
           }
         },
@@ -17184,7 +17184,7 @@
           "agent_instructions": "Enrichment started. Poll poll_url until status is 'completed'; the enriched contact lands in lead_list_id.",
           "credits_reserved": 11,
           "lead_list_id": "ll_7f3a2b9c",
-          "poll_url": "https://api.cleanlist.ai/api/v1/public/enrichment/status/wf_enrich_7c2a",
+          "poll_url": "https://api.clugtm.com/api/v1/public/enrichment/status/wf_enrich_7c2a",
           "status": "pending",
           "task_id": "task_9f2c1a",
           "timestamp_ms": 1751404800000,
@@ -17839,7 +17839,7 @@
             "title": "Download Url",
             "description": "Time-limited, SAS-signed URL to download the generated CSV file. The signature (`sig`) and expiry (`exp`) query params gate access; the link stops working after `expires_at`.",
             "examples": [
-              "https://api.cleanlist.ai/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800"
+              "https://api.clugtm.com/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800"
             ]
           },
           "expires_at": {
@@ -17898,7 +17898,7 @@
         ],
         "title": "ExportCsvResponse",
         "example": {
-          "download_url": "https://api.cleanlist.ai/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800",
+          "download_url": "https://api.clugtm.com/exports/list_7c2a91.csv?sig=Rk9PQkFSc2lnbmF0dXJlLWV4YW1wbGU&exp=1751404800",
           "expires_at": "2025-07-01T21:20:00+00:00",
           "file_size_bytes": 402118,
           "list_id": "list_7c2a91",
@@ -26458,7 +26458,7 @@
   ],
   "servers": [
     {
-      "url": "https://api.cleanlist.ai",
+      "url": "https://api.clugtm.com",
       "description": "Production"
     },
     {
