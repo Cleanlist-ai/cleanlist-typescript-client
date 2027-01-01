@@ -11776,6 +11776,268 @@
           }
         ]
       }
+    },
+    "/api/v2/premium-sources": {
+      "get": {
+        "tags": [
+          "Public Workspace"
+        ],
+        "summary": "Get the premium sources setting",
+        "description": "Whether enrichment may ask paid providers for what CluGTM data doesn't\nhave, the month's cap and what's spent of it. Free.\n\n**Required scope:** `credits:read`",
+        "operationId": "get_premium_sources_api_v2_premium_sources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PremiumSourcesSetting"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied or feature not enabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Resource conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. Wait the seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream provider error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": [
+              "credits:read"
+            ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Public Workspace"
+        ],
+        "summary": "Turn premium sources on or off",
+        "description": "Turn Premium sources on or off for the whole workspace, and set the\nmonth's cap. Free, and it starts nothing: later enrichments, automatic\nones included, then spend credits on what CluGTM data doesn't have, up to\nthe cap. Ask the user first. Runs that already finished are not searched\nagain; start them again for the people still missing data.\n\n**Required scope:** `enrich:write`",
+        "operationId": "update_premium_sources_api_v2_premium_sources_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePremiumSourcesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PremiumSourcesSetting"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Request failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied or feature not enabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Resource conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. Wait the seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream provider error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": [
+              "enrich:write"
+            ]
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -12831,6 +13093,15 @@
             "type": "boolean",
             "title": "Records Only",
             "description": "Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. `fields` must include `email` or `phone`.",
+            "default": false,
+            "examples": [
+              true
+            ]
+          },
+          "match_domain": {
+            "type": "boolean",
+            "title": "Match Domain",
+            "description": "Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Every row needs `domain`.",
             "default": false,
             "examples": [
               true
@@ -14263,6 +14534,20 @@
           "crmFilterSections": {
             "$ref": "#/components/schemas/CrmFilterSections",
             "description": "Per-CRM exclude clauses resolved by the exclusions step; conditions that exclude accounts only."
+          },
+          "hiringFor": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hiringfor",
+            "description": "Job titles the company has an open job post for, any one of them. Each search reads at most 1,000 hiring companies."
+          },
+          "hiringForDays": {
+            "type": "string",
+            "title": "Hiringfordays",
+            "description": "Only job posts from the last this many days (default 90).",
+            "default": ""
           }
         },
         "additionalProperties": false,
@@ -17050,6 +17335,15 @@
             "examples": [
               true
             ]
+          },
+          "match_domain": {
+            "type": "boolean",
+            "title": "Match Domain",
+            "description": "Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Needs `domain`.",
+            "default": false,
+            "examples": [
+              true
+            ]
           }
         },
         "additionalProperties": false,
@@ -17696,6 +17990,18 @@
                 "sequences:write"
               ]
             ]
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "Person enrichments: says so when the run will skip the paid providers and find fewer people. Show it with the cost."
           }
         },
         "additionalProperties": false,
@@ -26095,6 +26401,17 @@
             "examples": [
               0
             ]
+          },
+          "premium_sources": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PremiumSourcesOffer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when a finished run searched only CluGTM data, left something not found, and Premium sources are still off or capped: how to turn them on and what they charge. Ask before turning them on, then run the people still missing data again. Null otherwise."
           }
         },
         "additionalProperties": false,
@@ -26389,6 +26706,209 @@
         "required": [
           "error"
         ]
+      },
+      "PremiumSourcesOffer": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "turned_off",
+              "monthly_cap"
+            ],
+            "title": "Reason",
+            "description": "Why they won't run now: `turned_off` (the workspace has Premium sources off) or `monthly_cap` (what's left of the month's cap can't pay the lookup)."
+          },
+          "credits_per_email": {
+            "type": "integer",
+            "title": "Credits Per Email",
+            "description": "Charged per email they find."
+          },
+          "credits_per_phone": {
+            "type": "integer",
+            "title": "Credits Per Phone",
+            "description": "Charged per phone they find."
+          },
+          "enable_with": {
+            "type": "string",
+            "title": "Enable With",
+            "description": "The call that turns them on, or raises the cap."
+          },
+          "settings_url": {
+            "type": "string",
+            "title": "Settings Url",
+            "description": "The same setting in the app."
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "credits_per_email",
+          "credits_per_phone",
+          "enable_with",
+          "settings_url"
+        ],
+        "title": "PremiumSourcesOffer",
+        "description": "What opens the paid providers a finished run skipped."
+      },
+      "PremiumSourcesSetting": {
+        "properties": {
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "timestamp_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp Ms"
+          },
+          "agent_instructions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Instructions"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "Whether this workspace's plan has the setting. False: the paid providers run on credits already, and the rest is null."
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled",
+            "description": "Whether they are on."
+          },
+          "monthly_cap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Cap",
+            "description": "The most credits they may spend a month; null is no cap."
+          },
+          "spent_this_month": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent This Month",
+            "description": "Credits enrichment has spent or is holding this month."
+          },
+          "resets_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resets At",
+            "description": "When `spent_this_month` starts again from zero."
+          },
+          "credits_per_email": {
+            "type": "integer",
+            "title": "Credits Per Email",
+            "description": "Charged per email they find."
+          },
+          "credits_per_phone": {
+            "type": "integer",
+            "title": "Credits Per Phone",
+            "description": "Charged per phone they find."
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "credits_per_email",
+          "credits_per_phone"
+        ],
+        "title": "PremiumSourcesSetting",
+        "description": "Premium sources: the paid providers an enrichment asks for what CluGTM\ndata doesn't have."
+      },
+      "UpdatePremiumSourcesRequest": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "True turns Premium sources on for the whole workspace."
+          },
+          "monthly_cap": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Cap",
+            "description": "The most credits they may spend a month. Leave it out to keep the saved cap."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "enabled"
+        ],
+        "title": "UpdatePremiumSourcesRequest"
       }
     },
     "securitySchemes": {
@@ -26406,6 +26926,10 @@
     {
       "name": "Public Lead Lists",
       "description": "Lead list management"
+    },
+    {
+      "name": "Public Folders",
+      "description": "Folders that group lead lists"
     },
     {
       "name": "Public Enrichment",

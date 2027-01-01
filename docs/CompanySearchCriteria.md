@@ -68,6 +68,8 @@ Name | Type
 `excludeInCleanlist` | string
 `excludeInCleanlistListIds` | Array&lt;string&gt;
 `crmFilterSections` | [CrmFilterSections](CrmFilterSections.md)
+`hiringFor` | Array&lt;string&gt;
+`hiringForDays` | string
 
 ## Example
 
@@ -137,6 +139,8 @@ const example = {
   "excludeInCleanlist": null,
   "excludeInCleanlistListIds": null,
   "crmFilterSections": null,
+  "hiringFor": null,
+  "hiringForDays": null,
 } satisfies CompanySearchCriteria
 
 console.log(example)

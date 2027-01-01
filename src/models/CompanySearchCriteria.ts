@@ -400,6 +400,18 @@ export interface CompanySearchCriteria {
      * @memberof CompanySearchCriteria
      */
     crmFilterSections?: CrmFilterSections;
+    /**
+     * Job titles the company has an open job post for, any one of them. Each search reads at most 1,000 hiring companies.
+     * @type {Array<string>}
+     * @memberof CompanySearchCriteria
+     */
+    hiringFor?: Array<string>;
+    /**
+     * Only job posts from the last this many days (default 90).
+     * @type {string}
+     * @memberof CompanySearchCriteria
+     */
+    hiringForDays?: string;
 }
 
 
@@ -502,6 +514,8 @@ export function CompanySearchCriteriaFromJSONTyped(json: any, ignoreDiscriminato
         'excludeInCleanlist': json['excludeInCleanlist'] == null ? undefined : json['excludeInCleanlist'],
         'excludeInCleanlistListIds': json['excludeInCleanlistListIds'] == null ? undefined : json['excludeInCleanlistListIds'],
         'crmFilterSections': json['crmFilterSections'] == null ? undefined : CrmFilterSectionsFromJSON(json['crmFilterSections']),
+        'hiringFor': json['hiringFor'] == null ? undefined : json['hiringFor'],
+        'hiringForDays': json['hiringForDays'] == null ? undefined : json['hiringForDays'],
     };
 }
 
@@ -577,6 +591,8 @@ export function CompanySearchCriteriaToJSONTyped(value?: CompanySearchCriteria |
         'excludeInCleanlist': value['excludeInCleanlist'],
         'excludeInCleanlistListIds': value['excludeInCleanlistListIds'],
         'crmFilterSections': CrmFilterSectionsToJSON(value['crmFilterSections']),
+        'hiringFor': value['hiringFor'],
+        'hiringForDays': value['hiringForDays'],
     };
 }
 

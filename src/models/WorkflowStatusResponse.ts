@@ -27,6 +27,13 @@ import {
     BulkContactResultToJSON,
     BulkContactResultToJSONTyped,
 } from './BulkContactResult';
+import type { PremiumSourcesOffer } from './PremiumSourcesOffer';
+import {
+    PremiumSourcesOfferFromJSON,
+    PremiumSourcesOfferFromJSONTyped,
+    PremiumSourcesOfferToJSON,
+    PremiumSourcesOfferToJSONTyped,
+} from './PremiumSourcesOffer';
 
 /**
  * 
@@ -178,6 +185,12 @@ export interface WorkflowStatusResponse {
      * @memberof WorkflowStatusResponse
      */
     credits_refunded?: number | null;
+    /**
+     * 
+     * @type {PremiumSourcesOffer}
+     * @memberof WorkflowStatusResponse
+     */
+    premium_sources?: PremiumSourcesOffer | null;
 }
 
 
@@ -234,6 +247,7 @@ export function WorkflowStatusResponseFromJSONTyped(json: any, ignoreDiscriminat
         'outcomes': json['outcomes'] == null ? undefined : json['outcomes'],
         'credits_charged': json['credits_charged'] == null ? undefined : json['credits_charged'],
         'credits_refunded': json['credits_refunded'] == null ? undefined : json['credits_refunded'],
+        'premium_sources': json['premium_sources'] == null ? undefined : PremiumSourcesOfferFromJSON(json['premium_sources']),
     };
 }
 
@@ -272,6 +286,7 @@ export function WorkflowStatusResponseToJSONTyped(value?: WorkflowStatusResponse
         'outcomes': value['outcomes'],
         'credits_charged': value['credits_charged'],
         'credits_refunded': value['credits_refunded'],
+        'premium_sources': PremiumSourcesOfferToJSON(value['premium_sources']),
     };
 }
 

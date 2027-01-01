@@ -109,6 +109,12 @@ export interface EnrichPersonRequest {
      * @memberof EnrichPersonRequest
      */
     records_only?: boolean;
+    /**
+     * Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Needs `domain`.
+     * @type {boolean}
+     * @memberof EnrichPersonRequest
+     */
+    match_domain?: boolean;
 }
 
 
@@ -165,6 +171,7 @@ export function EnrichPersonRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
         'phone_waterfall': json['phone_waterfall'] == null ? undefined : json['phone_waterfall'],
         'records_only': json['records_only'] == null ? undefined : json['records_only'],
+        'match_domain': json['match_domain'] == null ? undefined : json['match_domain'],
     };
 }
 
@@ -194,6 +201,7 @@ export function EnrichPersonRequestToJSONTyped(value?: EnrichPersonRequest | nul
         'quote_id': value['quote_id'],
         'phone_waterfall': value['phone_waterfall'],
         'records_only': value['records_only'],
+        'match_domain': value['match_domain'],
     };
 }
 

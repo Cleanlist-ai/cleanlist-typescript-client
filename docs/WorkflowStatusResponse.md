@@ -30,6 +30,7 @@ Name | Type
 `outcomes` | { [key: string]: number; }
 `credits_charged` | number
 `credits_refunded` | number
+`premium_sources` | [PremiumSourcesOffer](PremiumSourcesOffer.md)
 
 ## Example
 
@@ -62,6 +63,7 @@ const example = {
   "outcomes": null,
   "credits_charged": null,
   "credits_refunded": null,
+  "premium_sources": null,
 } satisfies WorkflowStatusResponse
 
 console.log(example)
