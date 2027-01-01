@@ -18,6 +18,7 @@ Name | Type
 `sufficient` | boolean
 `effects` | Array&lt;string&gt;
 `required_scopes` | Array&lt;string&gt;
+`message` | string
 
 ## Example
 
@@ -38,6 +39,7 @@ const example = {
   "sufficient": null,
   "effects": null,
   "required_scopes": null,
+  "message": null,
 } satisfies EstimateCostResponse
 
 console.log(example)

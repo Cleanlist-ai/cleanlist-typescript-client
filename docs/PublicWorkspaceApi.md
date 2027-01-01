@@ -6,8 +6,10 @@ All URIs are relative to *https://api.clugtm.com*
 |------------- | ------------- | -------------|
 | [**creditsBalance**](PublicWorkspaceApi.md#creditsbalance) | **GET** /api/v2/credits/balance | Get credit balance |
 | [**creditsEstimate**](PublicWorkspaceApi.md#creditsestimate) | **POST** /api/v2/credits/estimate | Estimate cost &amp; get a signed quote |
+| [**getPremiumSources**](PublicWorkspaceApi.md#getpremiumsources) | **GET** /api/v2/premium-sources | Get the premium sources setting |
 | [**listApiKeys**](PublicWorkspaceApi.md#listapikeys) | **GET** /api/v2/api-keys | List API keys |
 | [**listRequestLogs**](PublicWorkspaceApi.md#listrequestlogs) | **GET** /api/v2/logs | List API requests |
+| [**updatePremiumSources**](PublicWorkspaceApi.md#updatepremiumsourcesoperation) | **PATCH** /api/v2/premium-sources | Turn premium sources on or off |
 | [**usageReport**](PublicWorkspaceApi.md#usagereport) | **GET** /api/v2/usage | Get usage report |
 | [**whoami**](PublicWorkspaceApi.md#whoami) | **GET** /api/v2/whoami | Get current identity &amp; entitlements |
 
@@ -161,6 +163,78 @@ example().catch(console.error);
 | **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getPremiumSources
+
+> PremiumSourcesSetting getPremiumSources()
+
+Get the premium sources setting
+
+Whether enrichment may ask paid providers for what CluGTM data doesn\&#39;t have, the month\&#39;s cap and what\&#39;s spent of it. Free.  **Required scope:** &#x60;credits:read&#x60;
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PublicWorkspaceApi,
+} from '@cleanlist-ai/sdk';
+import type { GetPremiumSourcesRequest } from '@cleanlist-ai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @cleanlist-ai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: HTTPBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new PublicWorkspaceApi(config);
+
+  try {
+    const data = await api.getPremiumSources();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**PremiumSourcesSetting**](PremiumSourcesSetting.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **400** | Bad request. |  -  |
+| **401** | Authentication required or invalid. |  -  |
+| **403** | Permission denied or feature not enabled. |  -  |
+| **404** | Resource not found. |  -  |
+| **409** | Resource conflict. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+| **500** | Internal error. |  -  |
+| **502** | Upstream provider error. |  -  |
+| **422** | Request failed validation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -325,6 +399,86 @@ example().catch(console.error);
 | **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 | **500** | Internal error. |  -  |
 | **502** | Upstream provider error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updatePremiumSources
+
+> PremiumSourcesSetting updatePremiumSources(updatePremiumSourcesRequest)
+
+Turn premium sources on or off
+
+Turn Premium sources on or off for the whole workspace, and set the month\&#39;s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn\&#39;t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** &#x60;enrich:write&#x60;
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PublicWorkspaceApi,
+} from '@cleanlist-ai/sdk';
+import type { UpdatePremiumSourcesOperationRequest } from '@cleanlist-ai/sdk';
+
+async function example() {
+  console.log("🚀 Testing @cleanlist-ai/sdk SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: HTTPBearer
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new PublicWorkspaceApi(config);
+
+  const body = {
+    // UpdatePremiumSourcesRequest
+    updatePremiumSourcesRequest: ...,
+  } satisfies UpdatePremiumSourcesOperationRequest;
+
+  try {
+    const data = await api.updatePremiumSources(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updatePremiumSourcesRequest** | [UpdatePremiumSourcesRequest](UpdatePremiumSourcesRequest.md) |  | |
+
+### Return type
+
+[**PremiumSourcesSetting**](PremiumSourcesSetting.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **400** | Bad request. |  -  |
+| **401** | Authentication required or invalid. |  -  |
+| **403** | Permission denied or feature not enabled. |  -  |
+| **404** | Resource not found. |  -  |
+| **409** | Resource conflict. |  -  |
+| **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+| **500** | Internal error. |  -  |
+| **502** | Upstream provider error. |  -  |
+| **422** | Request failed validation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

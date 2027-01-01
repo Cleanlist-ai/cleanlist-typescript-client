@@ -91,6 +91,12 @@ export interface EstimateCostResponse {
      * @memberof EstimateCostResponse
      */
     required_scopes?: Array<string> | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof EstimateCostResponse
+     */
+    message?: string | null;
 }
 
 /**
@@ -130,6 +136,7 @@ export function EstimateCostResponseFromJSONTyped(json: any, ignoreDiscriminator
         'sufficient': json['sufficient'],
         'effects': json['effects'] == null ? undefined : json['effects'],
         'required_scopes': json['required_scopes'] == null ? undefined : json['required_scopes'],
+        'message': json['message'] == null ? undefined : json['message'],
     };
 }
 
@@ -156,6 +163,7 @@ export function EstimateCostResponseToJSONTyped(value?: EstimateCostResponse | n
         'sufficient': value['sufficient'],
         'effects': value['effects'],
         'required_scopes': value['required_scopes'],
+        'message': value['message'],
     };
 }
 

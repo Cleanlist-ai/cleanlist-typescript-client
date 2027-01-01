@@ -11,6 +11,7 @@ Name | Type
 `quote_id` | string
 `lead_list_id` | string
 `records_only` | boolean
+`match_domain` | boolean
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "quote_id": null,
   "lead_list_id": null,
   "records_only": null,
+  "match_domain": null,
 } satisfies BatchPeopleLookupRequest
 
 console.log(example)

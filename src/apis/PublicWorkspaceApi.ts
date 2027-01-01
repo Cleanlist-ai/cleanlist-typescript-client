@@ -19,8 +19,10 @@ import type {
   CreditsBalanceResponse,
   EstimateCostRequest,
   EstimateCostResponse,
+  PremiumSourcesSetting,
   PublicApiError,
   RequestLogsResponse,
+  UpdatePremiumSourcesRequest,
   UsageReportResponse,
   WhoamiResponse,
 } from '../models/index';
@@ -33,10 +35,14 @@ import {
     EstimateCostRequestToJSON,
     EstimateCostResponseFromJSON,
     EstimateCostResponseToJSON,
+    PremiumSourcesSettingFromJSON,
+    PremiumSourcesSettingToJSON,
     PublicApiErrorFromJSON,
     PublicApiErrorToJSON,
     RequestLogsResponseFromJSON,
     RequestLogsResponseToJSON,
+    UpdatePremiumSourcesRequestFromJSON,
+    UpdatePremiumSourcesRequestToJSON,
     UsageReportResponseFromJSON,
     UsageReportResponseToJSON,
     WhoamiResponseFromJSON,
@@ -53,6 +59,10 @@ export interface ListRequestLogsRequest {
     path?: string | null;
     limit?: number;
     cursor?: string | null;
+}
+
+export interface UpdatePremiumSourcesOperationRequest {
+    updatePremiumSourcesRequest: UpdatePremiumSourcesRequest;
 }
 
 export interface UsageReportRequest {
@@ -154,6 +164,45 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
     }
 
     /**
+     * Whether enrichment may ask paid providers for what CluGTM data doesn\'t have, the month\'s cap and what\'s spent of it. Free.  **Required scope:** `credits:read`
+     * Get the premium sources setting
+     */
+    async getPremiumSourcesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PremiumSourcesSetting>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", ["credits:read"]);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v2/premium-sources`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PremiumSourcesSettingFromJSON(jsonValue));
+    }
+
+    /**
+     * Whether enrichment may ask paid providers for what CluGTM data doesn\'t have, the month\'s cap and what\'s spent of it. Free.  **Required scope:** `credits:read`
+     * Get the premium sources setting
+     */
+    async getPremiumSources(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PremiumSourcesSetting> {
+        const response = await this.getPremiumSourcesRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * List the caller\'s API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token\'s organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller\'s own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
      * List API keys
      */
@@ -248,6 +297,55 @@ export class PublicWorkspaceApi extends runtime.BaseAPI {
      */
     async listRequestLogs(requestParameters: ListRequestLogsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RequestLogsResponse> {
         const response = await this.listRequestLogsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Turn Premium sources on or off for the whole workspace, and set the month\'s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn\'t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** `enrich:write`
+     * Turn premium sources on or off
+     */
+    async updatePremiumSourcesRaw(requestParameters: UpdatePremiumSourcesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PremiumSourcesSetting>> {
+        if (requestParameters['updatePremiumSourcesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'updatePremiumSourcesRequest',
+                'Required parameter "updatePremiumSourcesRequest" was null or undefined when calling updatePremiumSources().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("HTTPBearer", ["enrich:write"]);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/v2/premium-sources`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdatePremiumSourcesRequestToJSON(requestParameters['updatePremiumSourcesRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PremiumSourcesSettingFromJSON(jsonValue));
+    }
+
+    /**
+     * Turn Premium sources on or off for the whole workspace, and set the month\'s cap. Free, and it starts nothing: later enrichments, automatic ones included, then spend credits on what CluGTM data doesn\'t have, up to the cap. Ask the user first. Runs that already finished are not searched again; start them again for the people still missing data.  **Required scope:** `enrich:write`
+     * Turn premium sources on or off
+     */
+    async updatePremiumSources(requestParameters: UpdatePremiumSourcesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PremiumSourcesSetting> {
+        const response = await this.updatePremiumSourcesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

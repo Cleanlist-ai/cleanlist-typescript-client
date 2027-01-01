@@ -49,6 +49,12 @@ export interface BatchPeopleLookupRequest {
      * @memberof BatchPeopleLookupRequest
      */
     records_only?: boolean;
+    /**
+     * Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Every row needs `domain`.
+     * @type {boolean}
+     * @memberof BatchPeopleLookupRequest
+     */
+    match_domain?: boolean;
 }
 
 
@@ -87,6 +93,7 @@ export function BatchPeopleLookupRequestFromJSONTyped(json: any, ignoreDiscrimin
         'quote_id': json['quote_id'] == null ? undefined : json['quote_id'],
         'lead_list_id': json['lead_list_id'] == null ? undefined : json['lead_list_id'],
         'records_only': json['records_only'] == null ? undefined : json['records_only'],
+        'match_domain': json['match_domain'] == null ? undefined : json['match_domain'],
     };
 }
 
@@ -106,6 +113,7 @@ export function BatchPeopleLookupRequestToJSONTyped(value?: BatchPeopleLookupReq
         'quote_id': value['quote_id'],
         'lead_list_id': value['lead_list_id'],
         'records_only': value['records_only'],
+        'match_domain': value['match_domain'],
     };
 }
 
